@@ -119,15 +119,15 @@ def create_app():
             dia_actual = ahora.day
 
             monto = app.config.get('VALOR_MENSUALIDAD_SERVIDOR', '80.000')
-            dia_vencimiento = 15
-            dia_preventivo = 8  # Aviso preventivo 7 días antes (del 8 al 14)
+            dia_vencimiento = 30
+            dia_preventivo = 23  # Aviso preventivo 7 días antes (del 23 al 29)
 
-            # Regla de fecha de cobro: 
-            # Cobro los días 15 de cada mes a partir del 15 de octubre de 2026.
-            # Antes de esa fecha (ej: septiembre 2026), el primer corte aplicable es el 15 de Octubre de 2026
+            # Regla de fecha de cobro:
+            # Cobro los días 30 de cada mes a partir del 30 de diciembre de 2026.
+            # Antes de esa fecha (ej: noviembre 2026), el primer corte aplicable es el 30 de Diciembre de 2026
             # y el sistema se encuentra en estado "al día".
-            if anio_actual < 2026 or (anio_actual == 2026 and mes_actual < 10):
-                mes_cobro = 10
+            if anio_actual < 2026 or (anio_actual == 2026 and mes_actual < 12):
+                mes_cobro = 12
                 anio_cobro = 2026
                 pago_existente = ServerPayment.query.filter_by(
                     anio=anio_cobro,
@@ -135,7 +135,7 @@ def create_app():
                     estado='pagado'
                 ).first()
                 estado = 'pagado' if pago_existente else 'al_dia'
-                dias_restantes = (datetime(2026, 10, 15) - datetime(anio_actual, mes_actual, dia_actual)).days
+                dias_restantes = (datetime(2026, 12, 30) - datetime(anio_actual, mes_actual, dia_actual)).days
                 dias_gabela = 0
             else:
                 # A partir de octubre 2026:
@@ -225,7 +225,7 @@ def create_app():
             }
         except Exception as e:
             ahora_fallback = obtener_hora_bogota()
-            dia_venc_fallback = 15 if (ahora_fallback.year > 2026 or (ahora_fallback.year == 2026 and ahora_fallback.month >= 10)) else 30
+            dia_venc_fallback = 30
             pago_servidor = {
                 'estado': 'al_dia',
                 'mes_nombre': 'Actual',
