@@ -4,11 +4,11 @@
 <div class="row justify-content-center">
     <!-- Navbar y Botones de Opción -->
     <div class="col-12 d-print-none mb-4">
-         <div class="card card-custom p-4 border-0 shadow-sm d-flex justify-content-between align-items-center flex-row" style="background-color: #FFFFFF; border: 1px solid #E5E7EB !important;">
-             <h4 class="fw-bold m-0" style="color: #111827; font-family: var(--font-heading);">
-                 <i class="fa-solid fa-scale-balanced me-2" style="color: #D4AF37;"></i> Balance Financiero Operativo
+         <div class="card card-custom p-4 border-0 shadow-sm d-flex justify-content-between align-items-center flex-row" style="background-color: #FFFFFF; border: 1px solid #E2E8F0 !important;">
+             <h4 class="fw-bold m-0" style="color: #1A1A1A; font-family: var(--font-heading);">
+                 <i class="fa-solid fa-scale-balanced me-2" style="color: #00B15E;"></i> Balance Financiero Operativo
              </h4>
-             <button onclick="window.print()" class="btn btn-primary rounded-pill fw-bold px-4 shadow-sm" style="background: var(--brand-gradient) !important; color: #111827 !important; border: 1px solid #D4AF37; letter-spacing: 0.5px; font-family: var(--font-heading);">
+             <button onclick="window.print()" class="btn btn-primary rounded-pill fw-bold px-4 shadow-sm" style="background-color: #00B15E !important; color: #FFFFFF !important; border: 1px solid #00B15E; letter-spacing: 0.5px; font-family: var(--font-heading);">
                  <i class="fa-solid fa-file-pdf me-1"></i> Imprimir Reporte Oficial
              </button>
          </div>
@@ -16,15 +16,15 @@
 
     <!-- Contenido del Reporte -->
     <div class="col-12 col-xl-10 report-container">
-        <div class="card p-4 p-md-5 border-0 shadow-sm rounded-4 printable-document" style="background-color: #FFFFFF; border: 1px solid #E5E7EB !important; color: #111827;">
+        <div class="card p-4 p-md-5 border-0 shadow-sm rounded-4 printable-document" style="background-color: #FFFFFF; border: 1px solid #E2E8F0 !important; color: #1A1A1A;">
             
-            <!-- Cabecera Oficial Maripocell -->
-            <div class="text-center mb-5 pb-4 border-bottom d-print-block" style="border-color: #E5E7EB !important;">
-                <div class="display-6 fw-bold mb-1" style="font-family: var(--font-display); letter-spacing: 1.5px;">
-                    <span style="color: #111827; font-weight: 900;">Maripocell</span>
+            <!-- Cabecera Oficial CEL CALDAS -->
+            <div class="text-center mb-5 pb-4 border-bottom d-print-block" style="border-color: #E2E8F0 !important;">
+                <div class="display-6 fw-bold mb-1" style="font-family: var(--font-display); letter-spacing: 0.06em;">
+                    <span style="color: #1A1A1A; font-weight: 900;">CEL <span style="color: #00B15E;">CALDAS</span></span>
                 </div>
-                <div class="small fw-semibold text-uppercase mb-2" style="letter-spacing: 1.5px; font-family: var(--font-heading); color: #926C09;">
-                    MARIPOCELL - ACCESORIOS & TECNOLOGÍA • POS & GESTIÓN COMERCIAL
+                <div class="small fw-semibold text-uppercase mb-2" style="letter-spacing: 0.15em; font-family: var(--font-heading); color: #1A1A1A;">
+                    CEL CALDAS - SOLUCIONES MÓVILES Y TECNOLOGÍA
                 </div>
                 <h4 class="text-dark fw-bold mb-2" style="font-family: var(--font-heading);">ESTADO DE RESULTADOS CONTABLE</h4>
                 <p class="mb-0 text-muted small" style="font-family: var(--font-body);">
@@ -144,7 +144,7 @@
                     <hr class="w-100 border-dark border-1 opacity-100">
                     <p class="mb-0 fw-bold" style="font-family: var(--font-heading);">Verificado y Autorizado</p>
                     <p class="text-muted small mb-0">{{ current_user.nombre }}</p>
-                    <p class="text-muted" style="font-size: 0.75rem;">Administración General • MARIPOCELL</p>
+                    <p class="text-muted" style="font-size: 0.75rem;">Administración General • CEL CALDAS</p>
                 </div>
             </div>
 
@@ -155,69 +155,73 @@
 <style>
 /* Tarjetas de Rendimiento Financiero */
 .balance-card-positive {
-    background: linear-gradient(135deg, #ecfdf5 0%, #f0fdf4 100%) !important;
-    border: 2px solid #10b981 !important;
-    box-shadow: 0 4px 20px rgba(16, 185, 129, 0.12);
+    background: #FFFFFF !important;
+    border: 2px solid #00B15E !important;
+    box-shadow: 0 4px 10px rgba(0, 177, 94, 0.05);
 }
 .balance-card-negative {
-    background: linear-gradient(135deg, #fef2f2 0%, #fff1f2 100%) !important;
-    border: 2px solid #ef4444 !important;
-    box-shadow: 0 4px 20px rgba(239, 68, 68, 0.12);
+    background: #FFFFFF !important;
+    border: 2px solid #DC2626 !important;
+    box-shadow: 0 4px 10px rgba(220, 38, 38, 0.05);
 }
 .text-positive {
-    color: #059669 !important;
-    font-weight: 900;
+    color: #00B15E !important;
+    font-family: var(--font-mono) !important;
+    font-weight: 700;
 }
 .text-negative {
-    color: #dc2626 !important;
-    font-weight: 900;
+    color: #DC2626 !important;
+    font-family: var(--font-mono) !important;
+    font-weight: 700;
 }
 
-/* Estilos específicos de tablas financieras */
+/* Tablas Financieras 100% White Canvas */
 .table-financial {
     background-color: #FFFFFF !important;
     border-radius: 12px;
     overflow: hidden;
-    color: #000000;
-    border: 1px solid #E0E0E0;
+    color: #1A1A1A;
+    border: 1px solid #E2E8F0;
     font-family: var(--font-body);
 }
 
 .table-financial thead th {
-    background-color: #F9FAFB !important;
-    color: #111827 !important;
-    border-bottom: 2px solid #D4AF37 !important;
+    background-color: #FFFFFF !important;
+    color: #4B5563 !important;
+    border-bottom: 2px solid #00B15E !important;
     text-transform: uppercase;
-    font-size: 0.8rem;
-    letter-spacing: 0.8px;
+    font-size: 0.78rem;
+    letter-spacing: 0.08em;
     padding: 0.9rem 1rem;
     font-family: var(--font-heading);
-    font-weight: 800;
+    font-weight: 700;
 }
 
-.table-financial tbody tr:nth-of-type(odd) td {
-    background-color: #FFFFFF !important;
-}
-
+.table-financial tbody tr:nth-of-type(odd) td,
 .table-financial tbody tr:nth-of-type(even) td {
-    background-color: #FAFAFA !important;
+    background-color: #FFFFFF !important;
 }
 
 .table-financial tbody td {
     padding: 0.9rem 1rem;
-    border-bottom: 1px solid #EEEEEE !important;
-    color: #111827 !important;
+    border-bottom: 1px solid #F1F5F9 !important;
+    color: #1A1A1A !important;
     font-family: var(--font-body);
 }
 
+.table-financial tbody td.text-end {
+    font-family: var(--font-mono) !important;
+    font-weight: 700;
+}
+
 .table-financial tbody tr:hover td {
-    background-color: #F5F5F5 !important;
+    background-color: #F0FDF4 !important;
 }
 
 .table-summary-row td {
-    background-color: #F9FAFB !important;
-    border-top: 2px solid #D4AF37 !important;
-    border-bottom: 2px solid #D4AF37 !important;
+    background-color: #FFFFFF !important;
+    border-top: 2px solid #00B15E !important;
+    border-bottom: 2px solid #00B15E !important;
     font-weight: 700;
 }
 
@@ -260,28 +264,28 @@
         color: #000000 !important;
     }
     .table-financial thead th {
-        background-color: #F9FAFB !important;
-        color: #000000 !important;
-        border-bottom: 2px solid #D4AF37 !important;
-    }
-    .table-financial tbody tr:nth-of-type(odd) td {
         background-color: #FFFFFF !important;
+        color: #4B5563 !important;
+        border-bottom: 2px solid #00B15E !important;
     }
+    .table-financial tbody tr:nth-of-type(odd) td,
     .table-financial tbody tr:nth-of-type(even) td {
-        background-color: #F8F8F8 !important;
+        background-color: #FFFFFF !important;
     }
     .table-financial tbody td {
         color: #000000 !important;
-        border-bottom: 1px solid #DDDDDD !important;
+        border-bottom: 1px solid #E2E8F0 !important;
     }
     .table-summary-row td {
-        background-color: #F5F5F5 !important;
+        background-color: #FFFFFF !important;
         color: #000000 !important;
+        border-top: 2px solid #00B15E !important;
+        border-bottom: 2px solid #00B15E !important;
     }
 
-    .text-success { color: #0f5132 !important; }
-    .text-danger { color: #842029 !important; }
-    .text-secondary { color: #555555 !important; }
+    .text-success { color: #00B15E !important; }
+    .text-danger { color: #DC2626 !important; }
+    .text-secondary { color: #4B5563 !important; }
 
     * {
         -webkit-print-color-adjust: exact !important;

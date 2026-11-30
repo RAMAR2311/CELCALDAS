@@ -3,29 +3,29 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>{% block title %}Maripocell - Accesorios & Tecnología{% endblock %}</title>
+    <title>{% block title %}CEL CALDAS - Soluciones Móviles y Tecnología{% endblock %}</title>
     <!-- Favicon y PWA Manifest -->
-    <link rel="icon" type="image/x-icon" href="{{ url_for('static', filename='favicon.ico') }}?v=maripocell_v3">
-    <link rel="icon" type="image/png" sizes="32x32" href="{{ url_for('static', filename='img/icons/favicon-32x32.png') }}?v=maripocell_v3">
-    <link rel="icon" type="image/png" sizes="16x16" href="{{ url_for('static', filename='img/icons/favicon-16x16.png') }}?v=maripocell_v3">
-    <link rel="apple-touch-icon" sizes="180x180" href="{{ url_for('static', filename='img/icons/apple-touch-icon.png') }}?v=maripocell_v3">
-    <link rel="icon" type="image/png" sizes="192x192" href="{{ url_for('static', filename='img/icons/icon-192x192.png') }}?v=maripocell_v3">
-    <link rel="manifest" href="/manifest.json?v=maripocell_v3">
+    <link rel="icon" type="image/x-icon" href="{{ url_for('static', filename='favicon.ico') }}?v=celcaldas_v1">
+    <link rel="icon" type="image/png" sizes="32x32" href="{{ url_for('static', filename='img/icons/favicon-32x32.png') }}?v=celcaldas_v1">
+    <link rel="icon" type="image/png" sizes="16x16" href="{{ url_for('static', filename='img/icons/favicon-16x16.png') }}?v=celcaldas_v1">
+    <link rel="apple-touch-icon" sizes="180x180" href="{{ url_for('static', filename='img/icons/apple-touch-icon.png') }}?v=celcaldas_v1">
+    <link rel="icon" type="image/png" sizes="192x192" href="{{ url_for('static', filename='img/icons/icon-192x192.png') }}?v=celcaldas_v1">
+    <link rel="manifest" href="/manifest.json?v=celcaldas_v1">
     
     <!-- Meta tags PWA para Android, iOS y Navegadores Modernos -->
     <meta name="mobile-web-app-capable" content="yes">
     <meta name="apple-mobile-web-app-capable" content="yes">
     <meta name="apple-mobile-web-app-status-bar-style" content="default">
-    <meta name="apple-mobile-web-app-title" content="Maripocell">
-    <meta name="application-name" content="Maripocell">
-    <link rel="apple-touch-icon" sizes="192x192" href="{{ url_for('static', filename='img/icons/icon-192x192.png') }}?v=maripocell_v3">
-    <link rel="apple-touch-icon" sizes="512x512" href="{{ url_for('static', filename='img/icons/icon-512x512.png') }}?v=maripocell_v3">
-    <meta name="theme-color" content="#D4AF37">
+    <meta name="apple-mobile-web-app-title" content="CEL CALDAS">
+    <meta name="application-name" content="CEL CALDAS">
+    <link rel="apple-touch-icon" sizes="192x192" href="{{ url_for('static', filename='img/icons/icon-192x192.png') }}?v=celcaldas_v1">
+    <link rel="apple-touch-icon" sizes="512x512" href="{{ url_for('static', filename='img/icons/icon-512x512.png') }}?v=celcaldas_v1">
+    <meta name="theme-color" content="#00B15E">
 
-    <!-- Google Fonts: Montserrat, Poppins, Inter, Roboto -->
+    <!-- Google Fonts: Montserrat, Inter, Plus Jakarta Sans & JetBrains Mono -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Montserrat:ital,wght@0,500;0,600;0,700;0,800;0,900;1,700&family=Poppins:wght@600;700;800;900&family=Roboto:wght@400;500;700&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@500;600;700&family=Montserrat:ital,wght@0,500;0,600;0,700;0,800;0,900;1,700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
 
     <!-- Bootstrap 5 CDN -->
     <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
@@ -33,53 +33,59 @@
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
     <style>
         /* =========================================================
-           MARIPOCELL DESIGN SYSTEM: TECH LIGHT THEME
-           Canvas Base: #FFFFFF (Blanco Puro)
-           Cards / Containers: #FBFBFC, Bordes #E5E7EB
-           Color Primario: #D4AF37 / #E5B842 (Oro Metálico Tech)
-           Color Secundario: #1F1F1F (Negro Grafito)
-           Color Acento: #D7A86E (Ámbar Cálido)
-           Texto: Principal #111827, Secundario #4B5563
-           Degradado Corporativo: linear-gradient(135deg, #D4AF37 0%, #F3D079 100%)
+           CEL CALDAS DESIGN SYSTEM: 100% WHITE CANVAS
+           Vibrant Green & Yellow Caldas Theme
+           Canvas Base: #FFFFFF (Blanco Puro estricto)
+           Cards / Inputs: #FFFFFF, Bordes #E2E8F0, Sombra #00B15E 3%
+           Color Primario (Verde Esmeralda): #00B15E
+           Color Secundario (Amarillo Oro): #FFCE00
+           Color Estructural (Negro Profundo): #1A1A1A
+           Degradado Marca: linear-gradient(135deg, #00B15E 0%, #FFCE00 100%)
            ========================================================= */
         :root {
-            --brand-bg: #FFFFFF;            /* Canvas blanco puro */
+            --brand-bg: #FFFFFF;
             --brand-white: #FFFFFF;
-            --brand-surface: #FBFBFC;       /* Contenedores y Cards */
-            --brand-surface-card: #FBFBFC;
-            --brand-card-bg: #FBFBFC;
-            --brand-surface-hover: #F3F4F6;
+            --brand-surface: #FFFFFF;
+            --brand-surface-card: #FFFFFF;
+            --brand-card-bg: #FFFFFF;
+            --brand-surface-hover: #F0FDF4;
+            --brand-tint-green: #F0FDF4;
+            --brand-tint-yellow: #FEF9E7;
 
-            --brand-primary: #D4AF37;       /* Oro Metálico Tech */
-            --brand-primary-btn: #E5B842;   /* Botón primario y focus */
-            --brand-primary-dark: #B89028;  /* Oro Oscuro */
-            --brand-secondary: #1F1F1F;     /* Negro Grafito */
-            --brand-secondary-light: #374151;
-            --brand-accent: #D7A86E;        /* Ámbar Cálido */
-            --brand-pink: #D4AF37;
-            --brand-red: #DC2626;           /* Alertas y faltantes */
-            --brand-cyan: #D4AF37;
-            --brand-blue: #1F1F1F;
+            --brand-primary: #00B15E;       /* Verde Esmeralda CEL CALDAS */
+            --brand-primary-btn: #00B15E;
+            --brand-primary-dark: #008A49;
+            --brand-secondary: #FFCE00;     /* Amarillo Oro Caldas */
+            --brand-structural: #1A1A1A;    /* Negro Profundo */
+            --brand-accent: #FFCE00;
+            --brand-pink: #00B15E;
+            --brand-red: #DC2626;
+            --brand-cyan: #00B15E;
+            --brand-blue: #1A1A1A;
 
-            --brand-text: #111827;          /* Negro profundo para legibilidad total */
-            --brand-text-dark: #111827;
-            --brand-black: #111827;
-            --brand-text-muted: #4B5563;    /* Texto secundario */
-            --brand-border: #E5E7EB;        /* Bordes sutiles */
-            --brand-border-dark: #D1D5DB;
+            --brand-text: #1A1A1A;          /* Texto Principal */
+            --brand-text-dark: #1A1A1A;
+            --brand-black: #1A1A1A;
+            --brand-text-muted: #4B5563;    /* Texto Secundario */
+            --brand-text-subtle: #6B7280;
+            --brand-border: #E2E8F0;        /* Bordes finos */
+            --brand-divider: #F1F5F9;       /* Divisores */
+            --brand-border-dark: #CBD5E1;
 
-            --brand-gradient: linear-gradient(135deg, #D4AF37 0%, #F3D079 100%);
-            --brand-gradient-hover: linear-gradient(135deg, #E5B842 0%, #F8E3A1 100%);
-            --brand-neon-glow: 0 4px 15px rgba(212, 175, 55, 0.35);
-            --brand-neon-glow-sm: 0 2px 8px rgba(212, 175, 55, 0.25);
+            --brand-gradient: linear-gradient(135deg, #00B15E 0%, #FFCE00 100%);
+            --brand-gradient-hover: linear-gradient(135deg, #009D53 0%, #FFD633 100%);
+            --brand-shadow: 0 4px 10px rgba(0, 177, 94, 0.03);
+            --brand-neon-glow: 0 6px 18px rgba(0, 177, 94, 0.22);
+            --brand-neon-glow-sm: 0 3px 10px rgba(0, 177, 94, 0.14);
 
-            --font-display: 'Montserrat', 'Poppins', sans-serif;
+            --font-display: 'Montserrat', sans-serif;
             --font-heading: 'Montserrat', sans-serif;
-            --font-body: 'Inter', 'Roboto', -apple-system, sans-serif;
+            --font-body: 'Inter', 'Plus Jakarta Sans', -apple-system, sans-serif;
+            --font-mono: 'JetBrains Mono', 'Fira Code', monospace;
         }
 
-        body {
-            background-color: var(--brand-bg) !important;
+        html, body {
+            background-color: #FFFFFF !important;
             color: var(--brand-text) !important;
             font-family: var(--font-body);
             -webkit-font-smoothing: antialiased;
@@ -87,59 +93,75 @@
 
         h1, h2, h3, h4, h5, h6, .font-orbitron, .font-brand {
             font-family: var(--font-heading);
-            letter-spacing: 0.2px;
-            color: var(--brand-text);
-            font-weight: 700;
+            letter-spacing: -0.01em;
+            color: var(--brand-structural);
+            font-weight: 800;
         }
 
         .section-subtitle {
             font-family: 'Montserrat', sans-serif;
             font-weight: 600;
             text-transform: uppercase;
-            letter-spacing: 0.2em;
-            color: var(--brand-text-muted);
-            font-size: 0.8rem;
+            letter-spacing: 0.15em;
+            color: #1A1A1A;
+            font-size: 0.78rem;
         }
 
-        .display-total {
-            font-family: 'Montserrat', 'Poppins', sans-serif;
-            font-weight: 800;
-            color: var(--brand-text);
+        .display-total, .total-display {
+            font-family: var(--font-mono);
+            font-weight: 700;
+            color: var(--brand-primary) !important;
         }
 
-        /* Clases base con alto contraste */
-        .bg-brand-blue { background-color: var(--brand-secondary) !important; color: #FFFFFF !important; border: 1px solid var(--brand-secondary); }
+        .font-mono, .mono-val, .imei-code, code {
+            font-family: var(--font-mono) !important;
+            font-weight: 700;
+        }
+
+        /* Clases utilitarias compatibles con alto contraste */
+        .bg-brand-blue { background-color: var(--brand-structural) !important; color: #FFFFFF !important; border: 1px solid var(--brand-structural); }
         .text-brand-blue { color: var(--brand-primary) !important; font-weight: 700; }
-        .bg-brand-pink { background: var(--brand-gradient) !important; color: #111827 !important; box-shadow: var(--brand-neon-glow-sm); }
+        .bg-brand-pink { background: var(--brand-gradient) !important; color: #1A1A1A !important; box-shadow: var(--brand-neon-glow-sm); }
         .bg-brand-white { background-color: #FFFFFF !important; color: var(--brand-text) !important; border: 1px solid var(--brand-border); }
         
-        .text-brand-black { color: var(--brand-text) !important; }
+        .text-brand-black { color: var(--brand-structural) !important; }
         .text-brand-pink { color: var(--brand-primary) !important; font-weight: 700; }
-        .badge-accent { background-color: var(--brand-accent) !important; color: #FFFFFF !important; font-weight: 600; }
+        .badge-accent { background-color: var(--brand-secondary) !important; color: #1A1A1A !important; font-weight: 700; }
 
-        /* Navbar Clean White para Maripocell */
+        /* Navbar Clean White 100% para CEL CALDAS */
         .navbar-custom {
             background-color: #FFFFFF !important;
-            border-bottom: 2px solid var(--brand-border);
+            border-bottom: 1px solid var(--brand-border);
             padding: 0.85rem 0;
-            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.03);
+            box-shadow: var(--brand-shadow);
+            position: relative;
+        }
+        .navbar-custom::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            right: 0;
+            height: 2px;
+            background: var(--brand-gradient);
+            opacity: 0.85;
         }
         
         .navbar-custom .navbar-brand {
             font-family: var(--font-display);
             font-weight: 900;
-            color: #111827 !important;
-            font-size: 1.6rem;
-            letter-spacing: 1px;
+            color: var(--brand-structural) !important;
+            font-size: 1.55rem;
+            letter-spacing: 0.04em;
         }
 
         .navbar-brand-tech {
-            color: var(--brand-primary) !important;
+            color: var(--brand-structural) !important;
         }
 
         .navbar-custom .nav-link {
-            color: #111827;
-            font-weight: 500;
+            color: var(--brand-structural);
+            font-weight: 600;
             margin-left: 1rem;
             transition: color 0.2s;
             font-family: var(--font-heading);
@@ -149,158 +171,161 @@
             color: var(--brand-primary);
         }
 
-        /* Botones Pro */
+        /* Botones CEL CALDAS */
         .btn-pink, .btn-primary, .btn-brand {
-            background: var(--brand-gradient) !important;
-            color: #111827 !important;
+            background-color: var(--brand-primary) !important;
+            color: #FFFFFF !important;
             font-weight: 700;
-            border: 1px solid #D4AF37;
+            border: 1px solid var(--brand-primary) !important;
             transition: all 0.2s ease-in-out;
-            box-shadow: 0 4px 10px rgba(212, 175, 55, 0.25);
+            box-shadow: var(--brand-neon-glow-sm);
             font-family: var(--font-heading);
         }
         .btn-pink:hover, .btn-primary:hover, .btn-brand:hover {
-            background: var(--brand-gradient-hover) !important;
-            color: #111827 !important;
-            transform: translateY(-2px);
-            box-shadow: var(--brand-neon-glow);
+            background-color: var(--brand-primary-dark) !important;
+            border-color: var(--brand-secondary) !important;
+            color: #FFFFFF !important;
+            transform: translateY(-1px);
+            box-shadow: 0 4px 14px rgba(255, 206, 0, 0.35);
         }
 
         .btn-blue, .btn-dark-graphite {
-            background-color: var(--brand-secondary) !important;
+            background-color: var(--brand-structural) !important;
             color: #FFFFFF !important;
             font-weight: 600;
-            border: 1px solid var(--brand-secondary);
+            border: 1px solid var(--brand-structural);
             transition: all 0.2s ease-in-out;
             font-family: var(--font-heading);
         }
         .btn-blue:hover, .btn-dark-graphite:hover {
             background-color: #2D2D2D !important;
             color: #FFFFFF !important;
-            transform: translateY(-2px);
-            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.2);
+            transform: translateY(-1px);
+            box-shadow: 0 4px 12px rgba(26, 26, 26, 0.16);
         }
 
         .btn-outline-pink, .btn-outline-brand {
-            background-color: transparent;
-            color: #B89028 !important;
+            background-color: #FFFFFF;
+            color: var(--brand-primary) !important;
             font-weight: 600;
             border: 1.5px solid var(--brand-primary);
             transition: all 0.2s ease-in-out;
             font-family: var(--font-heading);
         }
         .btn-outline-pink:hover, .btn-outline-brand:hover {
-            background: var(--brand-gradient) !important;
-            color: #111827 !important;
-            transform: translateY(-2px);
-            box-shadow: 0 4px 12px rgba(212, 175, 55, 0.3);
+            background-color: var(--brand-primary) !important;
+            color: #FFFFFF !important;
+            transform: translateY(-1px);
+            box-shadow: var(--brand-neon-glow-sm);
         }
 
-        /* Superficies y Cards */
-        .card-custom, .card {
-            background-color: var(--brand-surface);
-            border: 1px solid var(--brand-border);
+        /* Superficies y Cards 100% White Canvas */
+        .card-custom, .card, .modal-content {
+            background-color: #FFFFFF !important;
+            border: 1px solid var(--brand-border) !important;
             border-radius: 16px;
-            box-shadow: 0 4px 20px rgba(0, 0, 0, 0.03);
+            box-shadow: var(--brand-shadow);
             color: var(--brand-text);
         }
 
         /* Tablas */
         .table-custom, .table {
-            background-color: #FFFFFF;
+            background-color: #FFFFFF !important;
             border-radius: 12px;
             color: var(--brand-text);
             border-color: var(--brand-border);
             font-family: var(--font-body);
         }
         .table-custom thead th, .table thead th {
-            background-color: #F9FAFB !important;
-            color: #111827 !important;
+            background-color: #FFFFFF !important;
+            color: #4B5563 !important;
             border-bottom: 2px solid var(--brand-primary) !important;
             text-transform: uppercase;
-            font-size: 0.78rem;
-            letter-spacing: 0.5px;
-            padding: 1rem;
+            font-size: 0.76rem;
+            letter-spacing: 0.08em;
+            padding: 0.95rem 1rem;
             font-family: var(--font-heading);
             font-weight: 700;
         }
         .table-custom tbody td, .table tbody td {
-            padding: 1rem;
+            padding: 0.95rem 1rem;
             vertical-align: middle;
-            border-bottom: 1px solid var(--brand-border);
+            border-bottom: 1px solid var(--brand-divider);
             color: var(--brand-text);
-            background-color: #FFFFFF;
+            background-color: #FFFFFF !important;
             font-family: var(--font-body);
         }
-        .table-striped tbody tr:nth-of-type(odd) {
-            background-color: #FBFBFC;
+        .table-striped tbody tr:nth-of-type(odd) td {
+            background-color: #FFFFFF !important;
+        }
+        .table-hover tbody tr:hover td {
+            background-color: #F0FDF4 !important;
         }
 
         /* Inputs y Formularios */
         .form-control, .form-select {
             background-color: #FFFFFF !important;
-            border: 1px solid #E5E7EB !important;
+            border: 1px solid var(--brand-border) !important;
             color: var(--brand-text) !important;
             font-family: var(--font-body);
         }
         .form-control:focus, .form-select:focus {
             border-color: var(--brand-primary) !important;
-            box-shadow: 0 0 0 3px rgba(212, 175, 55, 0.25) !important;
+            box-shadow: 0 0 0 3px rgba(0, 177, 94, 0.2) !important;
             background-color: #FFFFFF !important;
             color: var(--brand-text) !important;
         }
         .input-group-text {
-            background-color: #F9FAFB !important;
-            border-color: #E5E7EB !important;
-            color: var(--brand-text) !important;
+            background-color: #FFFFFF !important;
+            border-color: var(--brand-border) !important;
+            color: var(--brand-text-muted) !important;
             font-weight: 600;
         }
 
-        /* Sidebar Offcanvas Estilos Premium (Maripocell Tech Luxury Theme) */
+        /* Sidebar Offcanvas 100% White Canvas (CEL CALDAS) */
         .offcanvas {
             background: #FFFFFF !important;
             color: var(--brand-text) !important;
-            border-right: 1px solid rgba(229, 231, 235, 0.8) !important;
-            box-shadow: 10px 0 35px rgba(0, 0, 0, 0.08) !important;
+            border-right: 1px solid var(--brand-border) !important;
+            box-shadow: 0 4px 10px rgba(0, 177, 94, 0.03), 10px 0 30px rgba(0, 0, 0, 0.04) !important;
             border-top-right-radius: 20px;
             border-bottom-right-radius: 20px;
         }
         .sidebar-header-card {
-            background: linear-gradient(135deg, #111827 0%, #1F2937 100%);
+            background: #FFFFFF;
             padding: 1.25rem 1.25rem 1rem 1.25rem;
             position: relative;
             overflow: hidden;
+            border-bottom: 1px solid var(--brand-border);
             border-top-right-radius: 20px;
         }
         .sidebar-header-card::before {
             content: '';
             position: absolute;
-            top: -30px;
-            right: -30px;
-            width: 100px;
-            height: 100px;
-            background: radial-gradient(circle, rgba(212, 175, 55, 0.25) 0%, rgba(212, 175, 55, 0) 70%);
-            border-radius: 50%;
-            pointer-events: none;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 4px;
+            background: var(--brand-gradient);
         }
         .sidebar-avatar-circle {
             width: 44px;
             height: 44px;
             border-radius: 14px;
-            background: linear-gradient(135deg, #D4AF37 0%, #F3D079 100%);
+            background: var(--brand-gradient);
             display: flex;
             align-items: center;
             justify-content: center;
-            color: #111827;
+            color: #1A1A1A;
             font-weight: 800;
-            font-size: 1.2rem;
-            box-shadow: 0 4px 14px rgba(212, 175, 55, 0.4);
+            font-size: 1.15rem;
+            box-shadow: 0 4px 10px rgba(0, 177, 94, 0.18);
             flex-shrink: 0;
         }
         .sidebar-close-btn {
-            background: rgba(255, 255, 255, 0.12);
-            border: 1px solid rgba(255, 255, 255, 0.15);
-            color: #F3F4F6;
+            background: #FFFFFF;
+            border: 1px solid var(--brand-border);
+            color: var(--brand-structural);
             width: 32px;
             height: 32px;
             border-radius: 10px;
@@ -311,19 +336,21 @@
             transition: all 0.2s ease;
         }
         .sidebar-close-btn:hover {
-            background: rgba(255, 255, 255, 0.25);
-            color: #FFFFFF;
+            background: var(--brand-tint-green);
+            border-color: var(--brand-primary);
+            color: var(--brand-primary);
             transform: rotate(90deg);
         }
         
         /* Categorías y Títulos de Sección */
         .sidebar-category-label {
+            font-family: var(--font-heading);
             font-size: 0.68rem;
-            font-weight: 800;
+            font-weight: 700;
             text-transform: uppercase;
-            letter-spacing: 1.2px;
-            color: #9CA3AF;
-            margin: 0.85rem 0.5rem 0.35rem 0.5rem;
+            letter-spacing: 0.15em;
+            color: #6B7280;
+            margin: 0.9rem 0.5rem 0.4rem 0.5rem;
             display: flex;
             align-items: center;
             gap: 8px;
@@ -332,41 +359,44 @@
             content: '';
             flex-grow: 1;
             height: 1px;
-            background: #F3F4F6;
+            background: var(--brand-divider);
         }
 
-        /* Enlaces de Navegación Estilizados como Tarjetas */
+        /* Enlaces de Navegación White Canvas */
         .sidebar-nav-item {
             display: flex;
             align-items: center;
             padding: 0.65rem 0.85rem;
             margin-bottom: 0.35rem;
             border-radius: 12px;
-            color: #1F2937 !important;
+            color: #1A1A1A !important;
             font-weight: 600;
             font-size: 0.9rem;
             text-decoration: none;
             background: #FFFFFF;
             border: 1px solid #F1F5F9;
-            box-shadow: 0 2px 5px rgba(0, 0, 0, 0.02);
-            transition: all 0.22s cubic-bezier(0.4, 0, 0.2, 1);
+            border-left: 4px solid transparent;
+            box-shadow: var(--brand-shadow);
+            transition: all 0.2s ease;
             position: relative;
         }
         .sidebar-nav-item:hover {
             background: #FFFFFF !important;
-            border-color: rgba(212, 175, 55, 0.4) !important;
-            color: #111827 !important;
-            transform: translateX(4px);
-            box-shadow: 0 5px 14px rgba(212, 175, 55, 0.12) !important;
+            border-color: rgba(0, 177, 94, 0.35) !important;
+            border-left-color: var(--brand-secondary) !important;
+            color: #1A1A1A !important;
+            transform: translateX(3px);
+            box-shadow: 0 4px 12px rgba(0, 177, 94, 0.08) !important;
         }
         .sidebar-nav-item.active {
-            background: linear-gradient(135deg, rgba(212, 175, 55, 0.12) 0%, rgba(243, 208, 121, 0.05) 100%) !important;
-            border-color: #D4AF37 !important;
-            color: #926C09 !important;
+            background: rgba(0, 177, 94, 0.05) !important;
+            border-color: #E2E8F0 !important;
+            border-left: 4px solid #00B15E !important;
+            color: #1A1A1A !important;
             font-weight: 700;
         }
         
-        /* Cajas de Iconos con Colores Vivos */
+        /* Cajas de Iconos */
         .sidebar-icon-box {
             width: 34px;
             height: 34px;
@@ -380,37 +410,39 @@
             transition: transform 0.2s ease;
         }
         .sidebar-nav-item:hover .sidebar-icon-box {
-            transform: scale(1.1);
+            transform: scale(1.08);
         }
-        .icon-box-gold { background: rgba(212, 175, 55, 0.14); color: #B89028; }
-        .icon-box-indigo { background: rgba(99, 102, 241, 0.14); color: #4F46E5; }
-        .icon-box-emerald { background: rgba(16, 185, 129, 0.14); color: #059669; }
-        .icon-box-amber { background: rgba(245, 158, 11, 0.14); color: #D97706; }
-        .icon-box-sky { background: rgba(14, 165, 233, 0.14); color: #0284C7; }
-        .icon-box-purple { background: rgba(139, 92, 246, 0.14); color: #7C3AED; }
-        .icon-box-rose { background: rgba(244, 63, 94, 0.14); color: #E11D48; }
-        .icon-box-pink { background: rgba(236, 72, 153, 0.14); color: #DB2777; }
-        .icon-box-teal { background: rgba(20, 184, 166, 0.14); color: #0D9488; }
+        .icon-box-gold { background: #FEF9E7; color: #B45309; }
+        .icon-box-indigo { background: #F0FDF4; color: #00B15E; }
+        .icon-box-emerald { background: #F0FDF4; color: #00B15E; }
+        .icon-box-amber { background: #FEF9E7; color: #D97706; }
+        .icon-box-sky { background: #F0FDF4; color: #008A49; }
+        .icon-box-purple { background: #F8FAFC; color: #1A1A1A; }
+        .icon-box-rose { background: #FEF2F2; color: #DC2626; }
+        .icon-box-pink { background: #FEF9E7; color: #B45309; }
+        .icon-box-teal { background: #F0FDF4; color: #00B15E; }
 
         /* Tarjeta Destacada para Arqueo de Caja */
         .sidebar-nav-highlight {
-            background: linear-gradient(135deg, #FFFDF7 0%, #FFF8E6 100%) !important;
-            border: 1.5px solid rgba(212, 175, 55, 0.45) !important;
-            box-shadow: 0 4px 12px rgba(212, 175, 55, 0.15) !important;
+            background: #F0FDF4 !important;
+            border: 1px solid rgba(0, 177, 94, 0.3) !important;
+            border-left: 4px solid #00B15E !important;
+            box-shadow: var(--brand-shadow) !important;
         }
         .sidebar-nav-highlight:hover {
-            border-color: #D4AF37 !important;
-            box-shadow: 0 6px 18px rgba(212, 175, 55, 0.25) !important;
+            border-color: #00B15E !important;
+            background: #FFFFFF !important;
+            box-shadow: 0 6px 14px rgba(0, 177, 94, 0.12) !important;
         }
 
         /* Submenú desplegable estilizado */
         .sidebar-submenu-box {
-            background: #F8FAFC;
+            background: #FFFFFF;
             border-radius: 12px;
             padding: 0.4rem;
             margin-top: 0.25rem;
             margin-bottom: 0.5rem;
-            border: 1px solid #EEF2F6;
+            border: 1px solid var(--brand-border);
         }
         .sidebar-sub-item {
             display: flex;
@@ -424,10 +456,9 @@
             transition: all 0.18s ease;
         }
         .sidebar-sub-item:hover {
-            background: #FFFFFF;
-            color: #111827;
+            background: #F0FDF4;
+            color: #1A1A1A;
             transform: translateX(3px);
-            box-shadow: 0 2px 6px rgba(0, 0, 0, 0.04);
         }
         .sidebar-sub-item i {
             font-size: 0.8rem;
@@ -436,29 +467,29 @@
         
         .chevron-toggle {
             transition: transform 0.25s cubic-bezier(0.4, 0, 0.2, 1);
-            color: #9CA3AF;
+            color: #6B7280;
         }
         [aria-expanded="true"] .chevron-toggle {
             transform: rotate(180deg);
-            color: #D4AF37;
+            color: var(--brand-primary);
         }
 
-        /* Botón PWA Tech */
+        /* Botón PWA CEL CALDAS */
         .btn-sidebar-pwa {
-            background: linear-gradient(135deg, #FFFBEB 0%, #FEF3C7 100%);
-            border: 1.5px solid #F59E0B;
-            color: #B45309;
+            background: #FEF9E7;
+            border: 1.5px solid #FFCE00;
+            color: #1A1A1A;
             font-weight: 700;
             padding: 0.7rem 1rem;
             border-radius: 12px;
-            box-shadow: 0 4px 12px rgba(245, 158, 11, 0.15);
+            box-shadow: var(--brand-shadow);
             transition: all 0.2s ease;
         }
         .btn-sidebar-pwa:hover {
-            background: linear-gradient(135deg, #FEF3C7 0%, #FDE68A 100%);
-            color: #92400E;
-            transform: translateY(-2px);
-            box-shadow: 0 6px 16px rgba(245, 158, 11, 0.25);
+            background: #FFCE00;
+            color: #1A1A1A;
+            transform: translateY(-1px);
+            box-shadow: 0 6px 14px rgba(255, 206, 0, 0.3);
         }
 
         /* Botón Salir Elegante */
@@ -515,7 +546,7 @@
     {% block extra_css %}{% endblock %}
 </head>
 <body>
-    <!-- Navbar MARIPOCELL -->
+    <!-- Navbar CEL CALDAS -->
     <nav class="navbar navbar-custom mb-4 mb-md-5">
         <div class="container-fluid px-2 px-md-3 d-flex align-items-center justify-content-between">
             
@@ -523,19 +554,19 @@
             <div class="d-flex align-items-center" style="min-width: 44px;">
                 {% if current_user.is_authenticated %}
                 <button class="navbar-toggler border-0 shadow-none p-1 p-md-2" type="button" data-bs-toggle="offcanvas" data-bs-target="#offcanvasNavbar" aria-controls="offcanvasNavbar" title="Menú">
-                    <i class="fa-solid fa-bars fs-3" style="color: #111827;"></i>
+                    <i class="fa-solid fa-bars fs-3" style="color: #1A1A1A;"></i>
                 </button>
                 {% else %}
                 <div style="width: 40px;"></div>
                 {% endif %}
             </div>
 
-            <!-- Columna Centro: Brand Logo (Maripocell) -->
+            <!-- Columna Centro: Brand Logo (CEL CALDAS) -->
             <div class="d-flex justify-content-center flex-grow-1 px-1 px-sm-2 text-center overflow-hidden">
-                <a class="navbar-brand d-inline-flex align-items-center fw-bold m-0 text-nowrap" href="{{ url_for('index') }}" style="letter-spacing: 1.5px; font-size: clamp(1.3rem, 4vw, 1.7rem); font-family: var(--font-display);">
-                    <img src="{{ url_for('static', filename='img/Maripocell.png') }}" alt="Maripocell Logo" class="me-2 rounded-2" style="width: 38px; height: 38px; object-fit: contain;">
-                    <span style="color: #111827; font-weight: 900;">Maripocell</span>
-                    <span class="navbar-brand-tech small ms-2 px-2 py-0 rounded" style="color: #926C09; font-size: 0.72rem; font-weight: 700; border: 1px solid rgba(212, 175, 55, 0.4); background-color: rgba(212, 175, 55, 0.08); letter-spacing: 1px;">ACCESORIOS & TECNOLOGÍA</span>
+                <a class="navbar-brand d-inline-flex align-items-center fw-bold m-0 text-nowrap" href="{{ url_for('index') }}" style="font-size: clamp(1.15rem, 3.6vw, 1.55rem); font-family: var(--font-display);">
+                    <img src="{{ url_for('static', filename='img/icons/icon-192x192.png') }}" alt="CEL CALDAS Isotipo" class="me-2 rounded-2" style="width: 38px; height: 38px; object-fit: contain; background: #FFFFFF;">
+                    <span style="color: #1A1A1A; font-weight: 900; letter-spacing: 0.04em;">CEL <span style="color: #00B15E;">CALDAS</span></span>
+                    <span class="navbar-brand-tech d-none d-md-inline-block ms-2 px-2 py-1 rounded" style="color: #1A1A1A; font-size: 0.65rem; font-weight: 600; border: 1px solid #E2E8F0; background-color: #F0FDF4; letter-spacing: 0.15em;">SOLUCIONES MÓVILES Y TECNOLOGÍA</span>
                 </a>
             </div>
 
@@ -552,10 +583,10 @@
                     {% if pago_servidor.estado == 'pagado' or pago_servidor.estado == 'al_dia' %}
                     <button type="button" 
                             class="btn btn-sm px-2 px-md-3 py-1 rounded-pill fw-bold d-flex align-items-center gap-1 shadow-sm text-nowrap"
-                            style="background-color: #112211; color: #00E676; border: 1.5px solid #00E676; font-size: 0.78rem;"
+                            style="background-color: #F0FDF4; color: #008A49; border: 1.5px solid #00B15E; font-size: 0.78rem;"
                             data-bs-toggle="modal" 
                             data-bs-target="#modalPagoServidor">
-                        <i class="fa-solid fa-circle-check" style="color: #00E676;"></i>
+                        <i class="fa-solid fa-circle-check" style="color: #00B15E;"></i>
                         <span class="d-none d-sm-inline">✓ Zenic: </span>
                         <span>Al día</span>
                     </button>
@@ -569,24 +600,24 @@
 
 
     {% if current_user.is_authenticated %}
-    <!-- Offcanvas Menú Lateral Premium (Sidebar) -->
+    <!-- Offcanvas Menú Lateral Premium 100% White Canvas (Sidebar) -->
     <div class="offcanvas offcanvas-start border-0 shadow-lg" tabindex="-1" id="offcanvasNavbar" aria-labelledby="offcanvasNavbarLabel" style="width: 300px;">
         <!-- Header con Avatar y Rol -->
         <div class="sidebar-header-card">
-            <div class="d-flex align-items-center justify-content-between mb-2">
+            <div class="d-flex align-items-center justify-content-between mb-1">
                 <div class="d-flex align-items-center gap-3">
                     <div class="sidebar-avatar-circle">
                         {% if current_user.rol == 'admin' %}
-                            <i class="fa-solid fa-crown text-dark" style="font-size: 1.1rem;"></i>
+                            <i class="fa-solid fa-crown" style="font-size: 1.05rem; color: #1A1A1A;"></i>
                         {% else %}
-                            <i class="fa-solid fa-user-tie text-dark" style="font-size: 1.1rem;"></i>
+                            <i class="fa-solid fa-user-tie" style="font-size: 1.05rem; color: #1A1A1A;"></i>
                         {% endif %}
                     </div>
                     <div>
-                        <h6 class="text-white fw-bold mb-0 text-truncate" style="max-width: 140px; font-family: var(--font-heading); letter-spacing: 0.3px;">
+                        <h6 class="fw-bold mb-0 text-truncate" style="max-width: 155px; color: #1A1A1A; font-family: var(--font-heading); letter-spacing: 0.2px;">
                             {{ current_user.nombre if current_user.nombre else (current_user.rol | capitalize) }}
                         </h6>
-                        <span class="badge rounded-pill text-dark fw-bold px-2 py-0 mt-1" style="font-size: 0.68rem; background: linear-gradient(135deg, #D4AF37 0%, #F3D079 100%); letter-spacing: 0.5px;">
+                        <span class="badge rounded-pill fw-bold px-2 py-1 mt-1" style="font-size: 0.65rem; background: #F0FDF4; color: #008A49; border: 1px solid rgba(0, 177, 94, 0.3); letter-spacing: 0.1em;">
                             {{ 'ADMINISTRADOR' if current_user.rol == 'admin' else 'VENDEDOR' }}
                         </span>
                     </div>
@@ -682,12 +713,12 @@
                     <!-- Tarjeta Destacada: Arqueo -->
                     <div class="sidebar-category-label">Cierre de Caja</div>
                     <a class="sidebar-nav-item sidebar-nav-highlight" href="/arqueo/nuevo">
-                        <div class="sidebar-icon-box icon-box-gold">
+                        <div class="sidebar-icon-box icon-box-emerald">
                             <i class="fa-solid fa-calculator"></i>
                         </div>
                         <div class="d-flex flex-column">
-                            <span class="fw-bold" style="color: #111827;">Arqueo de Caja</span>
-                            <span style="font-size: 0.72rem; color: #926C09; font-weight: 600;">Cuadre y cierre diario</span>
+                            <span class="fw-bold" style="color: #1A1A1A;">Arqueo de Caja</span>
+                            <span style="font-size: 0.72rem; color: #00B15E; font-weight: 600;">Cuadre y cierre diario</span>
                         </div>
                     </a>
 
@@ -726,12 +757,12 @@
                     <!-- Tarjeta Destacada: Arqueo -->
                     <div class="sidebar-category-label">Cierre de Turno</div>
                     <a class="sidebar-nav-item sidebar-nav-highlight" href="/arqueo/nuevo">
-                        <div class="sidebar-icon-box icon-box-gold">
+                        <div class="sidebar-icon-box icon-box-emerald">
                             <i class="fa-solid fa-calculator"></i>
                         </div>
                         <div class="d-flex flex-column">
-                            <span class="fw-bold" style="color: #111827;">Arqueo de Caja</span>
-                            <span style="font-size: 0.72rem; color: #926C09; font-weight: 600;">Cierre de turno</span>
+                            <span class="fw-bold" style="color: #1A1A1A;">Arqueo de Caja</span>
+                            <span style="font-size: 0.72rem; color: #00B15E; font-weight: 600;">Cierre de turno</span>
                         </div>
                     </a>
                 {% endif %}
@@ -823,12 +854,12 @@
         <div class="modal-dialog modal-dialog-centered">
             <div class="modal-content border-0 shadow-lg rounded-4 overflow-hidden" style="background-color: #FFFFFF; border: 1px solid var(--brand-border) !important;">
                 <!-- Modal Header -->
-                <div class="modal-header text-white border-0 py-3" style="background: var(--brand-gradient);">
+                <div class="modal-header border-bottom py-3" style="background: #FFFFFF; border-top: 4px solid #00B15E; color: #1A1A1A;">
                     <div class="d-flex align-items-center gap-2">
-                        <i class="fa-solid fa-server fs-4"></i>
-                        <h5 class="modal-title fw-bold m-0" id="modalPagoServidorLabel">Pago Mensualidad Servidor Zenic</h5>
+                        <i class="fa-solid fa-server fs-4" style="color: #00B15E;"></i>
+                        <h5 class="modal-title fw-bold m-0" id="modalPagoServidorLabel" style="color: #1A1A1A;">Pago Mensualidad Servidor Zenic</h5>
                     </div>
-                    <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal" aria-label="Close"></button>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
                 </div>
 
                 <!-- Modal Body -->
@@ -1032,7 +1063,7 @@
 
                         card.innerHTML = `
                             <div class="card-header bg-white border-0 pb-1 pt-3 px-3 d-flex justify-content-between align-items-center">
-                                <span class="badge rounded-pill px-2 py-1 fw-bold" style="background: rgba(255, 0, 127, 0.12); color: var(--brand-primary); font-size: 0.75rem;">
+                                <span class="badge rounded-pill px-2 py-1 fw-bold" style="background: rgba(0, 177, 94, 0.08); color: #00B15E; font-size: 0.75rem;">
                                     <i class="fa-solid fa-hand-holding-dollar me-1"></i> Autorización de Precio
                                 </span>
                                 <small class="text-muted" style="font-size: 0.72rem;"><i class="fa-regular fa-clock me-1"></i>${item.fecha}</small>
@@ -1226,7 +1257,7 @@
                 deferredPrompt.prompt();
                 deferredPrompt.userChoice.then((choiceResult) => {
                     if (choiceResult.outcome === 'accepted') {
-                        console.log('[PWA] El usuario aceptó la instalación de Maripocell');
+                        console.log('[PWA] El usuario aceptó la instalación de CEL CALDAS');
                     }
                     deferredPrompt = null;
                     const container = document.getElementById('pwa-install-container');
@@ -1236,9 +1267,20 @@
         }
 
         window.addEventListener('appinstalled', () => {
-            console.log('[PWA] Maripocell fue instalada satisfactoriamente');
+            console.log('[PWA] CEL CALDAS fue instalada satisfactoriamente');
             const container = document.getElementById('pwa-install-container');
             if (container) container.classList.add('d-none');
+        });
+
+        // Marcar módulo activo en el sidebar con barra lateral Verde Esmeralda (#00B15E)
+        document.addEventListener('DOMContentLoaded', () => {
+            const currentPath = window.location.pathname;
+            document.querySelectorAll('.sidebar-nav-item[href]').forEach(link => {
+                const href = link.getAttribute('href');
+                if (href && href !== '#' && (currentPath === href || (href !== '/' && currentPath.startsWith(href)))) {
+                    link.classList.add('active');
+                }
+            });
         });
     </script>
 

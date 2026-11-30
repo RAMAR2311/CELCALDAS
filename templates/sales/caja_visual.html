@@ -195,15 +195,15 @@
         100% { left: 160%; }
     }
 
-    /* Botón de Procesar Cobro con Oro Tech y Shimmer */
+    /* Botón de Procesar Cobro CEL CALDAS */
     .btn-process-cobro-gold {
-        background: linear-gradient(135deg, #D4AF37 0%, #F3D079 50%, #E5B842 100%) !important;
-        color: #111827 !important;
-        font-weight: 900 !important;
+        background-color: #00B15E !important;
+        color: #FFFFFF !important;
+        font-weight: 800 !important;
         font-family: var(--font-heading);
         letter-spacing: 0.5px;
-        border: 1px solid #D4AF37 !important;
-        box-shadow: 0 6px 20px rgba(212, 175, 55, 0.4) !important;
+        border: 1px solid #00B15E !important;
+        box-shadow: 0 6px 18px rgba(0, 177, 94, 0.25) !important;
         position: relative;
         overflow: hidden;
         transition: all 0.25s cubic-bezier(0.4, 0, 0.2, 1) !important;
@@ -215,16 +215,17 @@
         left: -150%;
         width: 60%;
         height: 100%;
-        background: linear-gradient(90deg, transparent 0%, rgba(255, 255, 255, 0.45) 50%, transparent 100%);
+        background: linear-gradient(90deg, transparent 0%, rgba(255, 255, 255, 0.35) 50%, transparent 100%);
         transform: skewX(-25deg);
         animation: posShimmerLoop 4s infinite ease-in-out;
         pointer-events: none;
     }
     .btn-process-cobro-gold:hover {
-        background: linear-gradient(135deg, #E5B842 0%, #FCE8B2 50%, #F3D079 100%) !important;
-        transform: translateY(-3px) scale(1.01);
-        box-shadow: 0 10px 28px rgba(212, 175, 55, 0.55) !important;
-        color: #111827 !important;
+        background-color: #FFCE00 !important;
+        border-color: #FFCE00 !important;
+        transform: translateY(-2px) scale(1.01);
+        box-shadow: 0 8px 22px rgba(255, 206, 0, 0.4) !important;
+        color: #1A1A1A !important;
     }
     .btn-process-cobro-gold:active {
         transform: scale(0.98);
@@ -425,7 +426,7 @@
         <div class="card card-custom balance-card-container p-4 position-sticky" style="top: 90px; height: auto;">
             <div class="d-flex justify-content-between align-items-center mb-3">
                 <div class="d-flex align-items-center gap-2">
-                    <div class="rounded-3 d-flex align-items-center justify-content-center text-dark fw-bold" style="width: 36px; height: 36px; background: linear-gradient(135deg, #D4AF37 0%, #F3D079 100%); box-shadow: 0 2px 8px rgba(212,175,55,0.3);">
+                    <div class="rounded-3 d-flex align-items-center justify-content-center fw-bold" style="width: 36px; height: 36px; background: linear-gradient(135deg, #00B15E 0%, #FFCE00 100%); color: #1A1A1A; box-shadow: 0 2px 8px rgba(0, 177, 94, 0.2);">
                         <i class="fa-solid fa-cart-shopping"></i>
                     </div>
                     <h5 class="balance-header-title m-0">Balance & Cobro</h5>
@@ -434,7 +435,7 @@
                     <button type="button" class="btn btn-outline-primary btn-sm rounded-pill fw-bold d-lg-none" onclick="volverAlCatalogo()">
                         <i class="fa-solid fa-plus me-1"></i> Agregar más
                     </button>
-                    <span class="badge rounded-pill px-3 py-2 fw-bold" id="total_items" style="background: #111827; color: #D4AF37; border: 1px solid rgba(212,175,55,0.4);">0 items</span>
+                    <span class="badge rounded-pill px-3 py-2 fw-bold" id="total_items" style="background: #F0FDF4; color: #00B15E; border: 1px solid rgba(0, 177, 94, 0.35);">0 items</span>
                 </div>
             </div>
             

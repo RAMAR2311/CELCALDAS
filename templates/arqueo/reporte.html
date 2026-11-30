@@ -50,11 +50,12 @@
         <div class="card bg-white p-4 p-md-5 border-0 shadow-sm rounded-4 printable-document">
             
             <!-- Encabezado del Documento Contable -->
-            <div class="text-center mb-4 pb-3 border-bottom" style="border-color: #E5E7EB !important;">
-                <h2 class="fw-bold mb-1" style="color: #111827; font-family: var(--font-display); letter-spacing: 1.5px;">
-                    <i class="fa-solid fa-calculator me-2" style="color: #D4AF37;"></i> Maripocell POS
+            <div class="text-center mb-4 pb-3 border-bottom" style="border-color: #E2E8F0 !important;">
+                <h2 class="fw-bold mb-1" style="color: #1A1A1A; font-family: var(--font-display); letter-spacing: 0.06em;">
+                    <i class="fa-solid fa-calculator me-2" style="color: #00B15E;"></i> CEL <span style="color: #00B15E;">CALDAS</span>
                 </h2>
-                <h5 class="text-muted fw-semibold" style="font-family: var(--font-heading); font-size: 1rem; color: #4B5563 !important;">CONCILIACIÓN Y AUDITORÍA DE CIERRE DE CAJA</h5>
+                <div class="fw-semibold text-uppercase mb-2" style="font-family: var(--font-heading); font-size: 0.78rem; letter-spacing: 0.15em; color: #1A1A1A;">CEL CALDAS - SOLUCIONES MÓVILES Y TECNOLOGÍA</div>
+                <h5 class="text-muted fw-semibold" style="font-family: var(--font-heading); font-size: 0.95rem; color: #4B5563 !important;">CONCILIACIÓN Y AUDITORÍA DE CIERRE DE CAJA</h5>
                 <p class="mb-0 text-secondary small" style="font-family: var(--font-body);">
                     Período: <strong>{{ fecha_inicio }}</strong> al <strong>{{ fecha_fin }}</strong> 
                     <span class="mx-2">•</span> 
@@ -67,51 +68,51 @@
             </div>
 
             <!-- Resumen Consolidado de Totales -->
-            <div class="p-3 mb-4 rounded-4" style="background-color: #F8F9FA; border: 1px solid #E5E7EB;">
-                <h6 class="fw-bold text-uppercase mb-3 small" style="color: #0A0A0A; font-family: var(--font-heading);">
-                    <i class="fa-solid fa-chart-pie me-2" style="color: #6B1788;"></i>Resumen General del Período
+            <div class="p-3 mb-4 rounded-4" style="background-color: #FFFFFF; border: 1px solid #E2E8F0;">
+                <h6 class="fw-bold text-uppercase mb-3 small" style="color: #1A1A1A; font-family: var(--font-heading); letter-spacing: 0.1em;">
+                    <i class="fa-solid fa-chart-pie me-2" style="color: #00B15E;"></i>Resumen General del Período
                 </h6>
                 <div class="row g-3">
                     <div class="col-6 col-md-3">
-                        <div class="card p-3 border rounded-3 bg-white text-center h-100 shadow-sm" style="border-color: #E5E7EB !important;">
+                        <div class="card p-3 border rounded-3 bg-white text-center h-100 shadow-sm" style="border-color: #E2E8F0 !important;">
                             <small class="text-muted fw-bold text-uppercase d-block mb-1" style="font-size: 0.72rem; font-family: var(--font-heading);">Base Apertura</small>
-                            <h3 class="mb-0 fw-bold" style="color: #0A0A0A; font-family: 'Montserrat', sans-serif; font-size: 1.45rem;">${{ resumen.total_base|cop }}</h3>
+                            <h3 class="mb-0 fw-bold" style="color: #1A1A1A; font-family: var(--font-mono); font-size: 1.45rem;">${{ resumen.total_base|cop }}</h3>
                         </div>
                     </div>
 
                     <div class="col-6 col-md-3">
-                        <div class="card p-3 border rounded-3 bg-white text-center h-100 shadow-sm" style="border-color: #E5E7EB !important;">
+                        <div class="card p-3 border rounded-3 bg-white text-center h-100 shadow-sm" style="border-color: #E2E8F0 !important;">
                             <small class="text-muted fw-bold text-uppercase d-block mb-1" style="font-size: 0.72rem; font-family: var(--font-heading);">Ventas Efectivo</small>
-                            <h3 class="mb-0 fw-bold text-success" style="font-family: 'Montserrat', sans-serif; font-size: 1.45rem;">${{ resumen.total_efectivo|cop }}</h3>
+                            <h3 class="mb-0 fw-bold" style="color: #00B15E; font-family: var(--font-mono); font-size: 1.45rem;">${{ resumen.total_efectivo|cop }}</h3>
                         </div>
                     </div>
 
                     <div class="col-6 col-md-3">
-                        <div class="card p-3 border rounded-3 bg-white text-center h-100 shadow-sm" style="border-color: #E5E7EB !important;">
+                        <div class="card p-3 border rounded-3 bg-white text-center h-100 shadow-sm" style="border-color: #E2E8F0 !important;">
                             <small class="text-muted fw-bold text-uppercase d-block mb-1" style="font-size: 0.72rem; font-family: var(--font-heading);">Dinero Digital</small>
-                            <h3 class="mb-0 fw-bold" style="color: #6B1788; font-family: 'Montserrat', sans-serif; font-size: 1.45rem;">${{ resumen.total_digital|cop }}</h3>
+                            <h3 class="mb-0 fw-bold" style="color: #1A1A1A; font-family: var(--font-mono); font-size: 1.45rem;">${{ resumen.total_digital|cop }}</h3>
                         </div>
                     </div>
 
                     <div class="col-6 col-md-3">
-                        <div class="card p-3 border rounded-3 bg-white text-center h-100 shadow-sm" style="border-color: #E5E7EB !important;">
+                        <div class="card p-3 border rounded-3 bg-white text-center h-100 shadow-sm" style="border-color: #E2E8F0 !important;">
                             <small class="text-muted fw-bold text-uppercase d-block mb-1" style="font-size: 0.72rem; font-family: var(--font-heading);">Gastos en Efectivo</small>
-                            <h3 class="mb-0 fw-bold" style="color: #DC2626; font-family: 'Montserrat', sans-serif; font-size: 1.45rem;">-${{ resumen.total_gastos|cop }}</h3>
+                            <h3 class="mb-0 fw-bold" style="color: #DC2626; font-family: var(--font-mono); font-size: 1.45rem;">-${{ resumen.total_gastos|cop }}</h3>
                         </div>
                     </div>
 
                     <div class="col-12 col-md-4">
-                        <div class="card p-3 border rounded-3 text-center h-100 shadow-sm" style="background-color: #FFFFFF; border: 1.5px solid #BBF7D0 !important;">
-                            <small class="text-success fw-bold text-uppercase d-block mb-1" style="font-size: 0.75rem; font-family: var(--font-heading);">Efectivo Físico Contado</small>
-                            <h2 class="mb-0 fw-bolder text-success" style="font-family: 'Montserrat', sans-serif; font-size: 1.75rem;">${{ resumen.total_fisico|cop }}</h2>
+                        <div class="card p-3 border rounded-3 text-center h-100 shadow-sm" style="background-color: #FFFFFF; border: 2px solid #00B15E !important;">
+                            <small class="fw-bold text-uppercase d-block mb-1" style="font-size: 0.75rem; color: #00B15E; font-family: var(--font-heading);">Efectivo Físico Contado</small>
+                            <h2 class="mb-0 fw-bolder" style="color: #00B15E; font-family: var(--font-mono); font-size: 1.75rem;">${{ resumen.total_fisico|cop }}</h2>
                             <small class="text-muted mt-1" style="font-size: 0.7rem; font-family: var(--font-body);">Dinero real recibido en cajón</small>
                         </div>
                     </div>
 
                     <div class="col-12 col-md-4">
-                        <div class="card p-3 border rounded-3 text-center h-100 shadow-sm" style="background-color: #FFFFFF; border: 1.5px solid #E5E7EB !important;">
+                        <div class="card p-3 border rounded-3 text-center h-100 shadow-sm" style="background-color: #FFFFFF; border: 1.5px solid #E2E8F0 !important;">
                             <small class="text-muted fw-bold text-uppercase d-block mb-1" style="font-size: 0.75rem; font-family: var(--font-heading);">Efectivo Teórico Esperado</small>
-                            <h2 class="mb-0 fw-bolder" style="color: #0A0A0A; font-family: 'Montserrat', sans-serif; font-size: 1.75rem;">${{ resumen.efectivo_esperado|cop }}</h2>
+                            <h2 class="mb-0 fw-bolder" style="color: #1A1A1A; font-family: var(--font-mono); font-size: 1.75rem;">${{ resumen.efectivo_esperado|cop }}</h2>
                             <small class="text-muted mt-1" style="font-size: 0.7rem; font-family: var(--font-body);">(Base + Vtas Efectivo) - Gastos</small>
                         </div>
                     </div>
@@ -151,8 +152,8 @@
                 <i class="fa-solid fa-list-check text-brand-blue me-2"></i>Historial de Cierres de Caja en el Período
             </h6>
             <div class="table-responsive mb-4">
-                <table class="table table-bordered table-sm align-middle mb-0" style="font-size: 0.85rem;">
-                    <thead class="table-light text-center text-uppercase small text-muted">
+                <table class="table table-bordered table-sm align-middle mb-0 table-arqueo-cel" style="font-size: 0.85rem; background-color: #FFFFFF;">
+                    <thead class="text-center text-uppercase small">
                         <tr>
                             <th>Fecha</th>
                             <th>Cajero(a)</th>
@@ -160,7 +161,7 @@
                             <th class="text-end">Vta Efectivo</th>
                             <th class="text-end">Vta Digital</th>
                             <th class="text-end">Gastos</th>
-                            <th class="text-end bg-light">Físico Real</th>
+                            <th class="text-end">Físico Real</th>
                             <th class="text-center">Diferencia</th>
                             <th>Observaciones</th>
                         </tr>
@@ -278,10 +279,11 @@
     <div id="seccionTicket80mm" class="d-none">
         <div class="ticket-pos">
             <div class="text-center">
-                <h4 class="fw-bold mb-0">MARIPOCELL POS</h4>
+                <h4 class="fw-bold mb-0">CEL CALDAS</h4>
+                <small class="d-block">SOLUCIONES MÓVILES Y TECNOLOGÍA</small>
                 <small class="d-block">CIERRE DE CAJA DIARIO</small>
                 <small class="d-block">Fecha: {{ fecha_inicio }}</small>
-                <small class="d-block text-muted">Generado: {{ fecha_generacion }}</small>
+                <small class="d-block">Generado: {{ fecha_generacion }}</small>
             </div>
             <div class="ticket-line"></div>
 
@@ -323,10 +325,34 @@
 </div>
 
 <style>
+.table-arqueo-cel,
+.table-arqueo-cel tbody td {
+    background-color: #FFFFFF !important;
+    color: #1A1A1A !important;
+    border-color: #E2E8F0 !important;
+}
+.table-arqueo-cel thead th {
+    background-color: #FFFFFF !important;
+    color: #4B5563 !important;
+    text-transform: uppercase;
+    border-bottom: 2px solid #00B15E !important;
+    font-family: var(--font-heading);
+    font-weight: 700;
+    letter-spacing: 0.06em;
+}
+.table-arqueo-cel tbody td.text-end {
+    font-family: var(--font-mono);
+    font-weight: 700;
+}
+
 /* Estilos para impresión */
 @media print {
+    * {
+        box-shadow: none !important;
+        text-shadow: none !important;
+    }
     body {
-        background: #fff !important;
+        background: #FFFFFF !important;
         margin: 0;
         padding: 0;
     }
@@ -335,6 +361,11 @@
     }
     .d-print-flex {
         display: flex !important;
+    }
+    body.print-ticket .ticket-pos,
+    body.print-ticket .ticket-pos * {
+        background: transparent !important;
+        color: #000000 !important;
     }
 }
 
