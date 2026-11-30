@@ -514,11 +514,10 @@
             box-shadow: 0 4px 14px rgba(220, 38, 38, 0.25);
         }
 
-        /* Reglas EXCLUSIVAS para móviles (<768px): el computador permanece 100% intacto */
+        /* Reglas EXCLUSIVAS para móviles (<768px): sin bloquear scroll ni position:sticky */
         @media (max-width: 767.98px) {
-            html, body {
-                overflow-x: hidden;
-                max-width: 100vw;
+            body {
+                overflow-x: clip;
             }
             main.container {
                 overflow-x: clip;
@@ -1010,6 +1009,8 @@
             try {
                 const resp = await fetch('/api/aprobaciones/pendientes');
                 if (!resp.ok) return;
+                const ct = resp.headers.get('content-type') || '';
+                if (!ct.includes('application/json')) return;
                 const data = await resp.json();
                 
                 const badgeContainer = document.getElementById('admin_approval_badge_btn');
@@ -1282,6 +1283,56 @@
                 }
             });
         });
+
+        // ============================================================
+        // GUARDIA GLOBAL PWA / BOOTSTRAP: EVITA CONGELAMIENTOS DE MODALES Y BACKDROPS
+        // ============================================================
+        (function () {
+            function limpiarBackdropsHuerfanos() {
+                const modalAbierto = document.querySelector('.modal.show');
+                const offcanvasAbierto = document.querySelector('.offcanvas.show');
+                if (!modalAbierto) {
+                    document.querySelectorAll('.modal-backdrop').forEach(el => el.remove());
+                }
+                if (!offcanvasAbierto) {
+                    document.querySelectorAll('.offcanvas-backdrop').forEach(el => el.remove());
+                }
+                if (!modalAbierto && !offcanvasAbierto) {
+                    document.body.classList.remove('modal-open');
+                    document.body.style.removeProperty('overflow');
+                    document.body.style.removeProperty('padding-right');
+                    document.documentElement.style.removeProperty('overflow');
+                }
+            }
+
+            // Garantizar que cualquier modal viva directo bajo <body> (nunca atrapado en .card, .table-responsive u overflow:hidden)
+            document.addEventListener('show.bs.modal', (event) => {
+                const modalEl = event.target;
+                if (modalEl && modalEl.classList && modalEl.classList.contains('modal')) {
+                    if (modalEl.parentElement !== document.body) {
+                        document.body.appendChild(modalEl);
+                    }
+                }
+                const offcanvasEl = document.getElementById('offcanvasNavbar');
+                if (offcanvasEl && offcanvasEl.classList.contains('show') && window.bootstrap) {
+                    const inst = bootstrap.Offcanvas.getInstance(offcanvasEl);
+                    if (inst) inst.hide();
+                }
+            });
+
+            document.addEventListener('hidden.bs.modal', () => {
+                setTimeout(limpiarBackdropsHuerfanos, 60);
+            });
+
+            document.addEventListener('hidden.bs.offcanvas', () => {
+                setTimeout(limpiarBackdropsHuerfanos, 60);
+            });
+
+            // Al volver atrás en PWA standalone (bfcache), limpiar cualquier bloqueo residual
+            window.addEventListener('pageshow', () => {
+                limpiarBackdropsHuerfanos();
+            });
+        })();
     </script>
 
     <!-- Bootstrap JS Bundle -->

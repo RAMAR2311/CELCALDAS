@@ -74,51 +74,6 @@
                                         </button>
                                     </form>
                                 </div>
-
-                                <!-- Modal Facturar -->
-                                <div class="modal fade text-start" id="modalFacturar{{ maneo.id }}" tabindex="-1" aria-hidden="true">
-                                    <div class="modal-dialog modal-dialog-centered">
-                                        <div class="modal-content border-0 shadow-lg rounded-4">
-                                            <div class="modal-header border-bottom-0 pb-0">
-                                                <h5 class="fw-bold text-brand-black"><i class="fa-solid fa-cash-register me-2 text-success"></i>Facturar Maneo</h5>
-                                                <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
-                                            </div>
-                                            <form action="{{ url_for('maneos_bp.facturar', id=maneo.id) }}" method="POST">
-                                                <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
-                                                <div class="modal-body">
-                                                    <div class="alert alert-warning border-0 rounded-3 small">
-                                                        Al facturar, este producto se registrará como una venta oficial y entrará al Arqueo de Caja.
-                                                    </div>
-                                                    <p class="mb-3"><strong>Producto:</strong> {{ maneo.producto.nombre }} 
-                                                        {% if maneo.variante %}
-                                                            <br><small class="text-muted">Subcat: {{ maneo.variante.nombre_variante }}</small>
-                                                        {% endif %}
-                                                        (x{{ maneo.cantidad }})
-                                                    </p>
-                                                    <div class="mb-3">
-                                                        <label class="form-label fw-bold small text-muted">Precio Unitario de Venta ($)</label>
-                                                        <input type="number" step="1" min="0" class="form-control" name="precio_unidad" value="{{ "%.0f"|format(maneo.valor_fijo) if maneo.valor_fijo else "%.0f"|format((maneo.variante.precio_sugerido if maneo.variante else maneo.producto.precio_sugerido)|float) }}" required>
-                                                        <small class="text-muted d-block mt-1">Precio Mínimo permitido: ${{ "{:,.0f}".format(maneo.producto.precio_minimo) }}</small>
-                                                    </div>
-                                                    <div class="mb-3">
-                                                        <label class="form-label fw-bold small text-muted">Método de Pago</label>
-                                                        <select name="metodo_pago" class="form-select" required>
-                                                            <option value="efectivo">Efectivo</option>
-                                                            <option value="nequi">Nequi</option>
-                                                            <option value="daviplata">Daviplata</option>
-                                                            <option value="bancolombia">Bancolombia</option>
-                                                            <option value="bolt">⚡ Bolt (Datáfono)</option>
-                                                        </select>
-                                                    </div>
-                                                </div>
-                                                <div class="modal-footer border-top-0 pt-0">
-                                                    <button type="button" class="btn btn-light rounded-pill px-4" data-bs-dismiss="modal">Cancelar</button>
-                                                    <button type="submit" class="btn btn-success rounded-pill px-4 fw-bold shadow-sm">Confirmar Venta</button>
-                                                </div>
-                                            </form>
-                                        </div>
-                                    </div>
-                                </div>
                             </td>
                         </tr>
                         {% else %}
@@ -181,6 +136,53 @@
         </div>
     </div>
 </div>
+
+<!-- Modales de Facturación de Maneos fuera de tabla/card -->
+{% for maneo in activos %}
+<div class="modal fade text-start" id="modalFacturar{{ maneo.id }}" tabindex="-1" aria-hidden="true">
+    <div class="modal-dialog modal-dialog-centered">
+        <div class="modal-content border-0 shadow-lg rounded-4">
+            <div class="modal-header border-bottom-0 pb-0">
+                <h5 class="fw-bold text-brand-black"><i class="fa-solid fa-cash-register me-2 text-success"></i>Facturar Maneo</h5>
+                <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+            </div>
+            <form action="{{ url_for('maneos_bp.facturar', id=maneo.id) }}" method="POST">
+                <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+                <div class="modal-body">
+                    <div class="alert alert-warning border-0 rounded-3 small">
+                        Al facturar, este producto se registrará como una venta oficial y entrará al Arqueo de Caja.
+                    </div>
+                    <p class="mb-3"><strong>Producto:</strong> {{ maneo.producto.nombre }} 
+                        {% if maneo.variante %}
+                            <br><small class="text-muted">Subcat: {{ maneo.variante.nombre_variante }}</small>
+                        {% endif %}
+                        (x{{ maneo.cantidad }})
+                    </p>
+                    <div class="mb-3">
+                        <label class="form-label fw-bold small text-muted">Precio Unitario de Venta ($)</label>
+                        <input type="number" step="1" min="0" class="form-control" name="precio_unidad" value="{{ "%.0f"|format(maneo.valor_fijo) if maneo.valor_fijo else "%.0f"|format((maneo.variante.precio_sugerido if maneo.variante else maneo.producto.precio_sugerido)|float) }}" required>
+                        <small class="text-muted d-block mt-1">Precio Mínimo permitido: ${{ "{:,.0f}".format(maneo.producto.precio_minimo) }}</small>
+                    </div>
+                    <div class="mb-3">
+                        <label class="form-label fw-bold small text-muted">Método de Pago</label>
+                        <select name="metodo_pago" class="form-select" required>
+                            <option value="efectivo">Efectivo</option>
+                            <option value="nequi">Nequi</option>
+                            <option value="daviplata">Daviplata</option>
+                            <option value="bancolombia">Bancolombia</option>
+                            <option value="bolt">⚡ Bolt (Datáfono)</option>
+                        </select>
+                    </div>
+                </div>
+                <div class="modal-footer border-top-0 pt-0">
+                    <button type="button" class="btn btn-light rounded-pill px-4" data-bs-dismiss="modal">Cancelar</button>
+                    <button type="submit" class="btn btn-success rounded-pill px-4 fw-bold shadow-sm">Confirmar Venta</button>
+                </div>
+            </form>
+        </div>
+    </div>
+</div>
+{% endfor %}
 
 <!-- Modal: Registrar Préstamo -->
 <div class="modal fade" id="modalNuevoManeo" tabindex="-1" aria-hidden="true">

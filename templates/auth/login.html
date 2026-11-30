@@ -13,23 +13,31 @@
         display: none !important;
     }
 
-    .login-wrapper {
-        min-height: 92vh;
+    main.container {
+        max-width: 1140px !important;
+        margin-bottom: 0 !important;
+    }
+
+    .login-stage {
+        min-height: 94vh;
+        display: flex;
+        align-items: center;
+        justify-content: center;
         background-color: #FFFFFF;
+        padding: 1.5rem 0.5rem;
     }
 
-    .login-card {
-        background-color: #FFFFFF !important;
-        border: 1px solid #E2E8F0 !important;
-        position: relative;
-        overflow: hidden;
-        box-shadow: 0 4px 10px rgba(0, 177, 94, 0.03), 0 18px 40px rgba(0, 177, 94, 0.06) !important;
-        border-radius: 24px;
-        max-width: 470px;
+    .login-shell {
         width: 100%;
+        background-color: #FFFFFF;
+        border: 1px solid #E2E8F0;
+        border-radius: 28px;
+        box-shadow: 0 4px 10px rgba(0, 177, 94, 0.03), 0 24px 56px rgba(0, 177, 94, 0.07);
+        overflow: hidden;
+        position: relative;
     }
 
-    .login-card::before {
+    .login-shell::before {
         content: '';
         position: absolute;
         top: 0;
@@ -37,39 +45,169 @@
         right: 0;
         height: 6px;
         background: linear-gradient(135deg, #00B15E 0%, #FFCE00 100%);
+        z-index: 3;
     }
 
-    .login-card .form-control {
-        background-color: #FFFFFF !important;
-        border: 1px solid #E2E8F0 !important;
-        color: #1A1A1A !important;
-        font-family: var(--font-body);
-        transition: all 0.2s ease;
+    /* Panel Izquierdo: Showcase Oficial de Marca */
+    .brand-showcase-pane {
+        background-color: #FFFFFF;
+        border-right: 1px solid #E2E8F0;
+        padding: 3.25rem 2.75rem;
+        display: flex;
+        flex-direction: column;
+        justify-content: space-between;
+        position: relative;
     }
 
-    .login-card .input-group-text {
-        background-color: #FFFFFF !important;
-        border: 1px solid #E2E8F0 !important;
-        color: #00B15E !important;
+    .brand-logo-frame {
+        background-color: #FFFFFF;
+        border: 1px solid #E2E8F0;
+        border-radius: 22px;
+        padding: 2rem 1.75rem;
+        box-shadow: 0 4px 10px rgba(0, 177, 94, 0.03);
+        transition: transform 0.25s ease, box-shadow 0.25s ease, border-color 0.25s ease;
     }
 
-    .login-card .input-group:focus-within .input-group-text {
-        border-color: #00B15E !important;
+    .brand-logo-frame:hover {
+        transform: translateY(-2px);
+        border-color: rgba(0, 177, 94, 0.35);
+        box-shadow: 0 12px 28px rgba(0, 177, 94, 0.07);
     }
 
-    .login-card .form-control:focus {
-        border-color: #00B15E !important;
-        box-shadow: 0 0 0 4px rgba(0, 177, 94, 0.18) !important;
-        background-color: #FFFFFF !important;
-    }
-
-    .login-subtitle {
+    .brand-kicker {
         font-family: 'Montserrat', sans-serif;
-        font-weight: 600;
-        text-transform: uppercase;
+        font-weight: 700;
+        font-size: 0.7rem;
         letter-spacing: 0.15em;
+        text-transform: uppercase;
+        color: #008A49;
+        background-color: #F0FDF4;
+        border: 1px solid rgba(0, 177, 94, 0.25);
+        display: inline-flex;
+        align-items: center;
+        gap: 0.45rem;
+        padding: 0.4rem 0.9rem;
+        border-radius: 999px;
+    }
+
+    .feature-pill {
+        display: flex;
+        align-items: center;
+        gap: 0.85rem;
+        padding: 0.75rem 1rem;
+        background-color: #FFFFFF;
+        border: 1px solid #F1F5F9;
+        border-radius: 14px;
+        transition: border-color 0.2s ease, background-color 0.2s ease;
+    }
+
+    .feature-pill:hover {
+        border-color: rgba(0, 177, 94, 0.3);
+        background-color: #F0FDF4;
+    }
+
+    .feature-pill-icon {
+        width: 36px;
+        height: 36px;
+        border-radius: 10px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        flex-shrink: 0;
+        font-size: 0.95rem;
+    }
+
+    .feature-pill-icon.emerald {
+        background-color: #F0FDF4;
+        color: #00B15E;
+        border: 1px solid rgba(0, 177, 94, 0.2);
+    }
+
+    .feature-pill-icon.gold {
+        background-color: #FEF9E7;
+        color: #B45309;
+        border: 1px solid rgba(255, 206, 0, 0.45);
+    }
+
+    /* Panel Derecho: Formulario de Acceso */
+    .auth-form-pane {
+        background-color: #FFFFFF;
+        padding: 3.25rem 3rem;
+        display: flex;
+        flex-direction: column;
+        justify-content: center;
+    }
+
+    .auth-title {
+        font-family: 'Montserrat', sans-serif;
+        font-weight: 800;
+        font-size: 1.65rem;
         color: #1A1A1A;
-        font-size: 0.72rem;
+        letter-spacing: -0.02em;
+    }
+
+    .auth-subtitle {
+        font-family: 'Inter', sans-serif;
+        font-size: 0.92rem;
+        color: #4B5563;
+    }
+
+    .field-label {
+        font-family: 'Montserrat', sans-serif;
+        font-weight: 700;
+        font-size: 0.74rem;
+        text-transform: uppercase;
+        letter-spacing: 0.1em;
+        color: #1A1A1A;
+        margin-bottom: 0.5rem;
+    }
+
+    .premium-input-group {
+        border: 1.5px solid #E2E8F0;
+        border-radius: 14px;
+        background-color: #FFFFFF;
+        overflow: hidden;
+        transition: border-color 0.2s ease, box-shadow 0.2s ease;
+    }
+
+    .premium-input-group:focus-within {
+        border-color: #00B15E;
+        box-shadow: 0 0 0 4px rgba(0, 177, 94, 0.14);
+    }
+
+    .premium-input-group .input-group-text {
+        background-color: #FFFFFF !important;
+        border: none !important;
+        color: #00B15E !important;
+        padding-left: 1.05rem;
+        padding-right: 0.65rem;
+    }
+
+    .premium-input-group .form-control {
+        background-color: #FFFFFF !important;
+        border: none !important;
+        box-shadow: none !important;
+        color: #1A1A1A !important;
+        font-family: 'Inter', sans-serif;
+        font-size: 0.98rem;
+        padding: 0.85rem 0.75rem;
+    }
+
+    .premium-input-group .form-control::placeholder {
+        color: #9CA3AF;
+    }
+
+    .btn-toggle-pass {
+        background: #FFFFFF;
+        border: none;
+        color: #6B7280;
+        padding: 0 1rem;
+        cursor: pointer;
+        transition: color 0.2s ease;
+    }
+
+    .btn-toggle-pass:hover {
+        color: #00B15E;
     }
 
     .btn-login-submit {
@@ -78,9 +216,12 @@
         border: 1.5px solid #00B15E !important;
         font-family: 'Montserrat', sans-serif;
         font-weight: 800;
+        font-size: 0.96rem;
         letter-spacing: 0.1em;
-        transition: all 0.25s ease;
-        box-shadow: 0 4px 12px rgba(0, 177, 94, 0.22);
+        padding: 0.95rem 1.5rem;
+        border-radius: 14px;
+        transition: all 0.22s ease;
+        box-shadow: 0 6px 16px rgba(0, 177, 94, 0.22);
     }
 
     .btn-login-submit:hover {
@@ -88,54 +229,149 @@
         border-color: #FFCE00 !important;
         color: #1A1A1A !important;
         transform: translateY(-2px);
-        box-shadow: 0 8px 20px rgba(255, 206, 0, 0.4);
+        box-shadow: 0 10px 24px rgba(255, 206, 0, 0.38);
+    }
+
+    @media (max-width: 991.98px) {
+        .brand-showcase-pane {
+            border-right: none;
+            border-bottom: 1px solid #E2E8F0;
+            padding: 2.25rem 1.5rem 1.75rem 1.5rem;
+        }
+        .auth-form-pane {
+            padding: 2rem 1.5rem 2.25rem 1.5rem;
+        }
     }
 </style>
 
-<div class="d-flex flex-column align-items-center justify-content-center login-wrapper py-4">
-    <div class="card login-card p-4 p-md-5">
-        <div class="text-center mb-4 pt-1">
-            <div class="mb-3">
-                <img src="{{ url_for('static', filename='img/celcaldas_wide.png') }}"
-                     alt="CEL CALDAS - Soluciones Móviles y Tecnología"
-                     class="img-fluid mx-auto d-block"
-                     style="max-width: 270px; width: 100%; height: auto; object-fit: contain; background: #FFFFFF;">
-            </div>
-            <div class="d-inline-flex align-items-center justify-content-center px-3 py-1 rounded-pill"
-                 style="background-color: #F0FDF4; border: 1px solid rgba(0, 177, 94, 0.22);">
-                <span class="login-subtitle">POS &amp; GESTIÓN COMERCIAL</span>
-            </div>
-        </div>
+<div class="login-stage">
+    <div class="login-shell">
+        <div class="row g-0 align-items-stretch">
+            <!-- Lado Izquierdo: Logotipo Oficial y Propuesta de Valor -->
+            <div class="col-lg-6 brand-showcase-pane">
+                <div>
+                    <div class="mb-4">
+                        <span class="brand-kicker">
+                            <i class="fa-solid fa-microchip"></i> SISTEMA POS &amp; GESTIÓN COMERCIAL
+                        </span>
+                    </div>
 
-        <form method="POST" action="/auth/login">
-            <input type="hidden" name="csrf_token" value="{{ csrf_token() }}"/>
+                    <div class="brand-logo-frame text-center mb-4">
+                        <img src="{{ url_for('static', filename='img/celcaldas_wide.png') }}"
+                             alt="CEL CALDAS - Soluciones Móviles y Tecnología"
+                             class="img-fluid mx-auto d-block"
+                             style="max-width: 310px; width: 100%; height: auto; object-fit: contain; background: #FFFFFF;">
+                    </div>
+                </div>
 
-            <div class="mb-3">
-                <label class="form-label fw-bold small text-uppercase" style="color: #1A1A1A; letter-spacing: 0.08em; font-family: var(--font-heading);">Correo Electrónico</label>
-                <div class="input-group rounded-3 overflow-hidden">
-                    <span class="input-group-text border-end-0"><i class="fa-solid fa-envelope"></i></span>
-                    <input type="email" class="form-control form-control-lg border-start-0" name="email" required placeholder="admin@celcaldas.com">
+                <div class="d-none d-lg-flex flex-column gap-2 mt-2">
+                    <div class="feature-pill">
+                        <div class="feature-pill-icon emerald">
+                            <i class="fa-solid fa-bolt"></i>
+                        </div>
+                        <div>
+                            <div class="fw-bold small" style="color: #1A1A1A; font-family: var(--font-heading);">Facturación POS de Alta Velocidad</div>
+                            <div class="text-muted" style="font-size: 0.78rem;">Tickets térmicos 58/80mm y envío digital inmediato</div>
+                        </div>
+                    </div>
+
+                    <div class="feature-pill">
+                        <div class="feature-pill-icon gold">
+                            <i class="fa-solid fa-mobile-screen-button"></i>
+                        </div>
+                        <div>
+                            <div class="fw-bold small" style="color: #1A1A1A; font-family: var(--font-heading);">Control de Inventario &amp; IMEIs</div>
+                            <div class="text-muted" style="font-size: 0.78rem;">Trazabilidad de dispositivos, variantes y bodega</div>
+                        </div>
+                    </div>
+
+                    <div class="feature-pill">
+                        <div class="feature-pill-icon emerald">
+                            <i class="fa-solid fa-scale-balanced"></i>
+                        </div>
+                        <div>
+                            <div class="fw-bold small" style="color: #1A1A1A; font-family: var(--font-heading);">Arqueos y Balance en Tiempo Real</div>
+                            <div class="text-muted" style="font-size: 0.78rem;">Auditoría diaria de caja, gastos y utilidad neta</div>
+                        </div>
+                    </div>
                 </div>
             </div>
 
-            <div class="mb-4">
-                <label class="form-label fw-bold small text-uppercase" style="color: #1A1A1A; letter-spacing: 0.08em; font-family: var(--font-heading);">Contraseña</label>
-                <div class="input-group rounded-3 overflow-hidden">
-                    <span class="input-group-text border-end-0"><i class="fa-solid fa-lock"></i></span>
-                    <input type="password" class="form-control form-control-lg border-start-0" name="password" required placeholder="••••••••">
+            <!-- Lado Derecho: Formulario de Autenticación -->
+            <div class="col-lg-6 auth-form-pane">
+                <div class="d-flex align-items-center gap-3 mb-4">
+                    <img src="{{ url_for('static', filename='img/icons/icon-192x192.png') }}"
+                         alt="CEL CALDAS Isotipo"
+                         style="width: 48px; height: 48px; object-fit: contain; border-radius: 12px; border: 1px solid #E2E8F0; padding: 4px; background: #FFFFFF;">
+                    <div>
+                        <h1 class="auth-title mb-0">Bienvenido de nuevo</h1>
+                        <p class="auth-subtitle mb-0">Inicia sesión en tu estación <strong style="color: #00B15E;">CEL CALDAS</strong></p>
+                    </div>
+                </div>
+
+                <form method="POST" action="/auth/login">
+                    <input type="hidden" name="csrf_token" value="{{ csrf_token() }}"/>
+
+                    <div class="mb-3">
+                        <label for="loginEmail" class="form-label field-label">Correo Electrónico</label>
+                        <div class="input-group premium-input-group">
+                            <span class="input-group-text"><i class="fa-solid fa-envelope"></i></span>
+                            <input type="email"
+                                   id="loginEmail"
+                                   class="form-control"
+                                   name="email"
+                                   required
+                                   autofocus
+                                   placeholder="admin@celcaldas.com">
+                        </div>
+                    </div>
+
+                    <div class="mb-4">
+                        <label for="loginPassword" class="form-label field-label">Contraseña</label>
+                        <div class="input-group premium-input-group">
+                            <span class="input-group-text"><i class="fa-solid fa-lock"></i></span>
+                            <input type="password"
+                                   id="loginPassword"
+                                   class="form-control"
+                                   name="password"
+                                   required
+                                   placeholder="••••••••">
+                            <button type="button" class="btn-toggle-pass" onclick="togglePasswordVisibility()" title="Mostrar u ocultar contraseña">
+                                <i class="fa-regular fa-eye" id="togglePassIcon"></i>
+                            </button>
+                        </div>
+                    </div>
+
+                    <div class="d-grid mt-4">
+                        <button type="submit" class="btn btn-login-submit text-uppercase">
+                            Iniciar Sesión <i class="fa-solid fa-arrow-right ms-2"></i>
+                        </button>
+                    </div>
+                </form>
+
+                <div class="d-flex align-items-center justify-content-between mt-4 pt-3" style="border-top: 1px solid #F1F5F9;">
+                    <span class="small fw-semibold" style="color: #6B7280; font-family: var(--font-heading); letter-spacing: 0.06em;">CEL CALDAS</span>
+                    <span class="small" style="color: #6B7280;"><i class="fa-solid fa-shield-halved me-1" style="color: #00B15E;"></i> Acceso Seguro</span>
                 </div>
             </div>
-
-            <div class="d-grid mt-4">
-                <button type="submit" class="btn btn-login-submit btn-lg rounded-pill text-uppercase py-3">
-                    Iniciar Sesión <i class="fa-solid fa-arrow-right ms-2"></i>
-                </button>
-            </div>
-        </form>
-
-        <div class="text-center mt-4 pt-3" style="border-top: 1px solid #F1F5F9;">
-            <span class="small fw-medium" style="color: #6B7280;">CEL CALDAS - Soluciones Móviles y Tecnología</span>
         </div>
     </div>
 </div>
+
+<script>
+    function togglePasswordVisibility() {
+        const input = document.getElementById('loginPassword');
+        const icon = document.getElementById('togglePassIcon');
+        if (!input || !icon) return;
+        if (input.type === 'password') {
+            input.type = 'text';
+            icon.classList.remove('fa-eye');
+            icon.classList.add('fa-eye-slash');
+        } else {
+            input.type = 'password';
+            icon.classList.remove('fa-eye-slash');
+            icon.classList.add('fa-eye');
+        }
+    }
+</script>
 {% endblock %}
