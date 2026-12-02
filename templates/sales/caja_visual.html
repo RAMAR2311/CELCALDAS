@@ -231,7 +231,12 @@
         transform: scale(0.98);
     }
 
-    /* Selector de Métodos de Pago Estilizado */
+    /* Selector de Métodos de Pago Estilizado (Adaptable a Tablet, Móvil y Desktop) */
+    .payment-method-group {
+        display: flex !important;
+        flex-wrap: wrap !important;
+        gap: 0.4rem;
+    }
     .payment-method-group .btn-check:checked + .btn {
         background: linear-gradient(135deg, #111827 0%, #1F2937 100%) !important;
         color: #F9FAFB !important;
@@ -239,15 +244,29 @@
         box-shadow: 0 3px 10px rgba(0,0,0,0.15);
     }
     .payment-method-group .btn {
-        border-color: #E2E8F0;
+        flex: 1 1 calc(33.333% - 0.4rem);
+        min-width: 92px;
+        border-radius: 10px !important;
+        border: 1px solid #E2E8F0 !important;
         background: #FFFFFF;
         color: #4B5563;
+        padding: 0.45rem 0.5rem;
+        font-size: 0.8rem;
+        white-space: nowrap;
+        text-align: center;
         transition: all 0.18s ease;
     }
     .payment-method-group .btn:hover {
-        border-color: rgba(212, 175, 55, 0.5);
+        border-color: rgba(212, 175, 55, 0.5) !important;
         background: #FFFDF8;
         color: #111827;
+    }
+
+    /* Total a Cobrar Responsivo sin recortes */
+    #total_amount {
+        font-size: clamp(1.35rem, 2.4vw, 2.15rem) !important;
+        line-height: 1.1;
+        white-space: nowrap;
     }
 
     /* Botón de limpiar buscador */
@@ -293,7 +312,7 @@
 
 <div class="row h-100 g-4">
     <!-- Panel Izquierdo: Catálogo de Productos -->
-    <div class="col-lg-8 d-flex flex-column h-100" id="catalogo_productos_panel">
+    <div class="col-lg-7 col-xl-8 d-flex flex-column h-100" id="catalogo_productos_panel">
         <div class="d-flex justify-content-between align-items-center mb-3">
             <div>
                 <h2 class="fw-bold text-brand-black m-0"><i class="fa-solid fa-store text-brand-pink me-2"></i> Caja Rápida Visual</h2>
@@ -422,8 +441,8 @@
     </div>
 
     <!-- Panel Derecho: Carrito y Balance con Destellos Dorados -->
-    <div class="col-lg-4" id="panel_caja_cierre">
-        <div class="card card-custom balance-card-container p-4 position-sticky" style="top: 90px; height: auto;">
+    <div class="col-lg-5 col-xl-4" id="panel_caja_cierre">
+        <div class="card card-custom balance-card-container p-3 p-xl-4 position-sticky" style="top: 90px; height: auto;">
             <div class="d-flex justify-content-between align-items-center mb-3">
                 <div class="d-flex align-items-center gap-2">
                     <div class="rounded-3 d-flex align-items-center justify-content-center fw-bold" style="width: 36px; height: 36px; background: linear-gradient(135deg, #00B15E 0%, #FFCE00 100%); color: #1A1A1A; box-shadow: 0 2px 8px rgba(0, 177, 94, 0.2);">
@@ -448,14 +467,14 @@
             </div>
 
             <!-- Total a Cobrar con Destello Shimmer Dorado -->
-            <div class="total-charge-box gold-shimmer-effect d-flex justify-content-between align-items-center py-3 px-3 mb-3">
+            <div class="total-charge-box gold-shimmer-effect d-flex flex-wrap justify-content-between align-items-center gap-2 py-3 px-3 mb-3">
                 <div>
-                    <span class="text-muted fw-bold text-uppercase d-block" style="font-size: 0.75rem; letter-spacing: 0.8px;">Total a Cobrar:</span>
+                    <span class="text-muted fw-bold text-uppercase d-block" style="font-size: 0.72rem; letter-spacing: 0.8px;">Total a Cobrar:</span>
                     <small class="badge rounded-pill fw-bold" style="font-size: 0.65rem; background: rgba(212,175,55,0.18); color: #926C09; border: 1px solid rgba(212,175,55,0.35);">
                         <i class="fa-solid fa-sparkles me-1"></i>Venta Directa
                     </small>
                 </div>
-                <span class="fw-bolder fs-1 text-dark" id="total_amount" style="font-family: var(--font-heading); letter-spacing: -0.5px;">$0</span>
+                <span class="fw-bolder text-dark ms-auto" id="total_amount" style="font-family: var(--font-heading); letter-spacing: -0.5px;">$0</span>
             </div>
 
             {% if current_user.rol == 'admin' %}
@@ -477,7 +496,7 @@
 
                 <!-- Sección: Pago Único -->
                 <div id="seccion_pago_unico">
-                    <div class="btn-group payment-method-group w-100 mb-3 shadow-sm" role="group" aria-label="Metodo de pago">
+                    <div class="payment-method-group w-100 mb-3" role="group" aria-label="Metodo de pago">
                         <input type="radio" class="btn-check" name="metodo_pago" id="mp_efectivo" value="efectivo" checked autocomplete="off">
                         <label class="btn btn-sm fw-semibold" for="mp_efectivo">💵 Efectivo</label>
 
