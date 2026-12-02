@@ -3,18 +3,18 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Ticket de Compra #{{ venta.id }} - CEL CALDAS</title>
+    <title>Ticket de Compra #{{ venta.id }} - CELUCALDAS</title>
     <!-- Open Graph Meta Tags para Previsualización Rica en WhatsApp / Redes Sociales -->
     <meta property="og:type" content="website">
-    <meta property="og:title" content="CEL CALDAS - Recibo Digital #{{ venta.id }}">
-    <meta property="og:description" content="Comprobante de compra oficial de CEL CALDAS - Soluciones Móviles y Tecnología. Total: ${{ (venta.monto_total)|cop }} COP">
+    <meta property="og:title" content="CELUCALDAS - Recibo Digital #{{ venta.id }}">
+    <meta property="og:description" content="Comprobante de compra oficial de CELUCALDAS - Soluciones Móviles y Tecnología. Total: ${{ (venta.monto_total)|cop }} COP">
     <meta property="og:image" content="{{ url_for('static', filename='img/icons/icon-512x512.png', _external=True) }}">
     <meta property="og:url" content="{{ request.url }}">
     <!-- Favicon -->
-    <link rel="icon" type="image/x-icon" href="{{ url_for('static', filename='favicon.ico') }}?v=celcaldas_v1">
-    <link rel="icon" type="image/png" sizes="32x32" href="{{ url_for('static', filename='img/icons/favicon-32x32.png') }}?v=celcaldas_v1">
-    <link rel="icon" type="image/png" sizes="16x16" href="{{ url_for('static', filename='img/icons/favicon-16x16.png') }}?v=celcaldas_v1">
-    <link rel="apple-touch-icon" sizes="180x180" href="{{ url_for('static', filename='img/icons/apple-touch-icon.png') }}?v=celcaldas_v1">
+    <link rel="icon" type="image/x-icon" href="{{ url_for('static', filename='favicon.ico') }}?v=celcaldas_v2">
+    <link rel="icon" type="image/png" sizes="32x32" href="{{ url_for('static', filename='img/icons/favicon-32x32.png') }}?v=celcaldas_v2">
+    <link rel="icon" type="image/png" sizes="16x16" href="{{ url_for('static', filename='img/icons/favicon-16x16.png') }}?v=celcaldas_v2">
+    <link rel="apple-touch-icon" sizes="180x180" href="{{ url_for('static', filename='img/icons/apple-touch-icon.png') }}?v=celcaldas_v2">
     <!-- Google Fonts: Montserrat, Inter & JetBrains Mono -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -401,11 +401,11 @@
 
 <div class="ticket">
     <div class="header">
-        <img src="{{ url_for('static', filename='img/icons/icon-192x192.png') }}" alt="CEL CALDAS" class="ticket-logo-img">
+        <img src="{{ url_for('static', filename='img/icons/icon-192x192.png') }}" alt="CELUCALDAS" class="ticket-logo-img">
         <h1 class="logo">
-            CEL <span style="color: #00B15E;">CALDAS</span>
+            CELU<span style="color: #00B15E;">CALDAS</span>
         </h1>
-        <div class="subtitle-brand">CEL CALDAS - SOLUCIONES MÓVILES Y TECNOLOGÍA</div>
+        <div class="subtitle-brand">CELUCALDAS - SOLUCIONES MÓVILES Y TECNOLOGÍA</div>
         
         <p class="info">Folio / Ticket: <span class="info-folio">#{{ venta.id }}</span></p>
         <p class="info">Expedido: <strong>{{ venta.fecha_venta.strftime('%d/%m/%Y %H:%M') }}</strong></p>
@@ -566,7 +566,7 @@
         try {
             const canvas = await generarCanvasTicket();
             const link = document.createElement('a');
-            link.download = `Factura_CELCALDAS_${SALE_ID}.png`;
+            link.download = `Factura_CELUCALDAS_${SALE_ID}.png`;
             link.href = canvas.toDataURL('image/png');
             link.click();
         } catch (e) {
@@ -612,9 +612,9 @@
 
         let mensaje;
         if (nombre) {
-            mensaje = `Hola ${nombre}! Aquí tienes tu factura digital de CEL CALDAS - Soluciones Móviles y Tecnología: ${enlaceRecibo}`;
+            mensaje = `Hola ${nombre}! Aquí tienes tu factura digital de CELUCALDAS - Soluciones Móviles y Tecnología: ${enlaceRecibo}`;
         } else {
-            mensaje = `Hola! Aquí tienes tu factura digital de CEL CALDAS - Soluciones Móviles y Tecnología: ${enlaceRecibo}`;
+            mensaje = `Hola! Aquí tienes tu factura digital de CELUCALDAS - Soluciones Móviles y Tecnología: ${enlaceRecibo}`;
         }
 
         const url = `https://wa.me/${raw}?text=${encodeURIComponent(mensaje)}`;
@@ -622,7 +622,7 @@
         cerrarModalWhatsApp();
     }
 
-    const mensajeTextoLimpio = `*CEL CALDAS - SOLUCIONES MÓVILES Y TECNOLOGÍA*
+    const mensajeTextoLimpio = `*CELUCALDAS - SOLUCIONES MÓVILES Y TECNOLOGÍA*
 *Folio / Ticket:* #{{ venta.id }}
 *Expedido:* {{ venta.fecha_venta.strftime('%d/%m/%Y %H:%M') }}
 *Cajero:* {{ venta.vendedor.nombre }}
@@ -639,7 +639,7 @@ _Desglose:_
 {% for pago in venta.pagos %}  * {{ pago.metodo_pago|capitalize }}: ${{ (pago.monto)|cop }}
 {% endfor %}
 {% endif %}
-Gracias por tu compra en CEL CALDAS - Soluciones Móviles y Tecnología.
+Gracias por tu compra en CELUCALDAS - Soluciones Móviles y Tecnología.
 Politicas: Devoluciones unicamente con ticket impreso o digital.
 Soporte: ventas@celcaldas.com`;
 

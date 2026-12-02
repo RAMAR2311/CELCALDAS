@@ -98,6 +98,10 @@ def create_app():
     app.register_blueprint(aprobaciones_bp, url_prefix='/api')
     csrf.exempt(aprobaciones_bp)
 
+    # Registro de Blueprint Legal (SIC, Ley 1581 de 2012 y Autorización Audiovisual)
+    from routes.legal import legal_bp
+    app.register_blueprint(legal_bp, url_prefix='/legal')
+
     # Context Processor Global: Estado de Pago del Servidor
     @app.context_processor
     def inject_pago_servidor():
@@ -241,6 +245,26 @@ def create_app():
 
         return dict(pago_servidor=pago_servidor)
 
+    @app.context_processor
+    def inject_legal_agreement():
+        """Inyecta el estado de formalización del Acuerdo Legal SIC / Zenic S.A.S."""
+        try:
+            from models import ZenicDataAgreementAudit
+            acuerdo = ZenicDataAgreementAudit.query.order_by(ZenicDataAgreementAudit.id.desc()).first()
+            return {
+                'acuerdo_sic_firmado': (acuerdo is not None),
+                'acuerdo_sic_data': acuerdo
+            }
+        except Exception:
+            try:
+                db.session.rollback()
+            except Exception:
+                pass
+            return {
+                'acuerdo_sic_firmado': False,
+                'acuerdo_sic_data': None
+            }
+
 
     @app.template_filter('cop')
     def cop_filter(value):
@@ -294,6 +318,15 @@ def create_app():
         resp = make_response(send_from_directory(os.path.join('static', 'img', 'icons'), 'apple-touch-icon.png', mimetype='image/png'))
         resp.headers['Cache-Control'] = 'no-cache, no-store, must-revalidate, max-age=0'
         return resp
+
+    with app.app_context():
+        try:
+            db.create_all()
+        except Exception:
+            try:
+                db.session.rollback()
+            except Exception:
+                pass
 
     return app
 

@@ -21,7 +21,7 @@ def _crop_to_content(arr, row_start=0, row_end=None, pad=24):
     return Image.fromarray(sub[crop_y0:crop_y1, crop_x0:crop_x1])
 
 
-def generate_all_icons(source_path='static/img/LOGO1.png'):
+def generate_all_icons(source_path='static/img/Gemini_Generated_Image_39xlrr39xlrr39xl.jpg'):
     if not os.path.exists(source_path):
         print(f"No se encontró imagen fuente: {source_path}")
         return
@@ -29,9 +29,16 @@ def generate_all_icons(source_path='static/img/LOGO1.png'):
     img = Image.open(source_path).convert('RGBA')
     arr = np.array(img)
 
+    # Limpiar posibles artefactos en los bordes extremos de la imagen (ej. línea negra en borde derecho)
+    margin_edge = max(10, int(arr.shape[1] * 0.015))
+    arr[:, :margin_edge] = [255, 255, 255, 255]
+    arr[:, -margin_edge:] = [255, 255, 255, 255]
+    arr[:margin_edge, :] = [255, 255, 255, 255]
+    arr[-margin_edge:, :] = [255, 255, 255, 255]
+
     # Normalizar el fondo a blanco puro (#FFFFFF)
     rgb = arr[:, :, :3]
-    mask_bg = np.all(rgb >= 248, axis=2)
+    mask_bg = np.all(rgb >= 245, axis=2)
     arr[mask_bg, 0] = 255
     arr[mask_bg, 1] = 255
     arr[mask_bg, 2] = 255
@@ -72,7 +79,7 @@ def generate_all_icons(source_path='static/img/LOGO1.png'):
     square_iso.resize((16, 16), Image.Resampling.LANCZOS).save("static/img/icons/favicon-16x16.png")
 
     square_iso.save("static/favicon.ico", format='ICO', sizes=[(16, 16), (32, 32), (48, 48), (64, 64)])
-    print("Iconos PWA e Isotipo CEL CALDAS generados con éxito desde LOGO1.png.")
+    print(f"Iconos PWA e Isotipo CEL CALDAS generados con éxito desde {source_path}.")
 
 
 if __name__ == "__main__":
