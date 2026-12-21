@@ -356,7 +356,7 @@
             {% if p.variantes %}
                 {% set total_stock = p.variantes | sum(attribute='cantidad_stock') %}
                 {% for v in p.variantes %}
-                    {% set _ = vars_data.append({"id": v.id, "nombre": v.nombre_variante, "stock": v.cantidad_stock, "precio_sugerido": v.precio_sugerido or p.precio_sugerido or 0, "precio_minimo": v.precio_minimo or p.precio_minimo or 0}) %}
+                    {% set _ = vars_data.append({"id": v.id, "nombre": v.nombre_variante, "stock": v.cantidad_stock, "precio_sugerido": (v.precio_sugerido or p.precio_sugerido or 0)|float, "precio_minimo": (v.precio_minimo or p.precio_minimo or 0)|float}) %}
                 {% endfor %}
             {% endif %}
             <div class="col-6 col-md-4 col-xl-3 product-card-container" 
@@ -364,7 +364,7 @@
                  data-sku="{{ p.sku }}"
                  data-variants='{{ vars_data|tojson|safe }}'>
                 <div class="card h-100 border shadow-sm product-card {{ 'out-of-stock cursor-not-allowed' if total_stock <= 0 else 'cursor-pointer' }}" 
-                     data-product='{{ {"id": p.id, "nombre": p.nombre, "sku": p.sku, "precio_sugerido": p.precio_sugerido or 0, "precio_minimo": p.precio_minimo or 0, "cantidad_stock": total_stock, "tipo_inventario": p.tipo_inventario}|tojson|safe }}'
+                     data-product='{{ {"id": p.id, "nombre": p.nombre, "sku": p.sku, "precio_sugerido": (p.precio_sugerido or 0)|float, "precio_minimo": (p.precio_minimo or 0)|float, "cantidad_stock": total_stock, "tipo_inventario": p.tipo_inventario}|tojson|safe }}'
                      data-variants='{{ vars_data|tojson|safe }}'
                      onclick="handleProductClick(this)">
                     
@@ -704,7 +704,33 @@
 
 <script>
     const IS_ADMIN = {{ 'true' if current_user.rol == 'admin' else 'false' }};
-    const csrf_token = "{{ csrf_token() }}";
+    const CURRENT_USER_ID = {{ current_user.id }};
+    const CART_BACKUP_KEY = `celucaldas_pos_cart_${CURRENT_USER_ID}`;
+    let csrf_token = "{{ csrf_token() }}";
+    window.csrf_token = csrf_token;
+
+    function guardarRespaldoCarrito() {
+        try {
+            if (carrito.length > 0) {
+                localStorage.setItem(CART_BACKUP_KEY, JSON.stringify(carrito));
+            } else {
+                localStorage.removeItem(CART_BACKUP_KEY);
+            }
+        } catch (e) {}
+    }
+
+    function restaurarRespaldoCarrito() {
+        try {
+            const raw = localStorage.getItem(CART_BACKUP_KEY);
+            if (!raw) return;
+            const parsed = JSON.parse(raw);
+            if (Array.isArray(parsed) && parsed.length > 0 && carrito.length === 0) {
+                carrito = parsed;
+                renderCart();
+                showToast('🛒 Se recuperó tu venta pendiente automáticamente.', 'info', 3000);
+            }
+        } catch (e) {}
+    }
     let carrito = [];
     let activeProductData = null;
     let activeVariantsData = null;
@@ -983,19 +1009,22 @@
     };
 
     function addToCart(productId, variantId, nombre, sku, precio, maxStock, variantName = null, precioMinimo = 0) {
+        const precioNum = Number(precio) || 0;
+        const precioMinNum = Number(precioMinimo) || 0;
+        const maxStockNum = parseInt(maxStock, 10) || 0;
         let existingIndex = carrito.findIndex(i => i.product_id === productId && i.variant_id === variantId);
         let nombreMostrar = variantName ? `${nombre} - ${variantName}` : nombre;
         
         if (existingIndex > -1) {
-            if (carrito[existingIndex].cantidad + 1 > maxStock) {
-                showToast(`Stock máximo alcanzado para "${nombreMostrar}" (${maxStock} disponibles).`, 'warning');
+            if (carrito[existingIndex].cantidad + 1 > maxStockNum) {
+                showToast(`Stock máximo alcanzado para "${nombreMostrar}" (${maxStockNum} disponibles).`, 'warning');
                 return;
             }
             carrito[existingIndex].cantidad++;
             showToast(`+1 "${nombreMostrar}" agregado al carrito`, 'success', 2000);
             renderCart(existingIndex);
         } else {
-            if (maxStock <= 0) {
+            if (maxStockNum <= 0) {
                 showToast(`No hay stock de "${nombreMostrar}".`, 'warning');
                 return;
             }
@@ -1004,11 +1033,11 @@
                 variant_id: variantId,
                 nombre: nombreMostrar,
                 sku: sku,
-                precio_final: precio,
-                precio_sugerido: precio,
-                precio_minimo: precioMinimo,
+                precio_final: precioNum,
+                precio_sugerido: precioNum,
+                precio_minimo: precioMinNum,
                 cantidad: 1,
-                max_stock: maxStock,
+                max_stock: maxStockNum,
                 es_obsequio: false,
                 aprobado: false,
                 precio_aprobado: null
@@ -1359,11 +1388,12 @@
             if (mItems) mItems.innerText = `${totalItems} items`;
         }
 
-        if (document.getElementById('toggle_pago_mixto').checked) {
+        if (document.getElementById('togglePagoDividido')?.checked) {
             actualizarSaldoRestante();
         } else {
             calcularCambio();
         }
+        guardarRespaldoCarrito();
     }
 
     // Funciones de navegación rápida para móvil
@@ -1692,14 +1722,69 @@
             this.innerHTML = '<i class="fa-solid fa-spinner fa-spin me-2"></i> Procesando Cobro...';
 
             try {
-                const response = await fetch('/sales/nueva', {
-                    method: 'POST',
-                    headers: {
-                        'Content-Type': 'application/json',
-                        'X-CSRFToken': csrf_token
-                    },
-                    body: JSON.stringify(payload)
-                });
+                const enviarCobro = async (tokenUsado) => {
+                    return await fetch('/sales/nueva', {
+                        method: 'POST',
+                        credentials: 'same-origin',
+                        headers: {
+                            'Content-Type': 'application/json',
+                            'Accept': 'application/json',
+                            'X-Requested-With': 'XMLHttpRequest',
+                            'X-CSRFToken': tokenUsado
+                        },
+                        body: JSON.stringify(payload)
+                    });
+                };
+
+                let response;
+                try {
+                    response = await enviarCobro(window.csrf_token || csrf_token);
+                } catch (netErr) {
+                    // Reintento automático único por si la tablet acaba de despertar del reposo y reconecta el Wi-Fi
+                    await new Promise(r => setTimeout(r, 700));
+                    response = await enviarCobro(window.csrf_token || csrf_token);
+                }
+
+                // Si el token CSRF expiró tras mucho tiempo abierto, renovarlo automáticamente y reintentar
+                if (response.status === 400) {
+                    const ctPre = response.headers.get('content-type') || '';
+                    if (ctPre.includes('application/json')) {
+                        const errPre = await response.clone().json().catch(() => null);
+                        if (errPre && errPre.csrf_error) {
+                            const pingResp = await fetch('/auth/ping', { credentials: 'same-origin' });
+                            if (pingResp.status === 401) {
+                                guardarRespaldoCarrito();
+                                showToast('⚠️ Tu sesión ha expirado. Tu carrito quedó guardado; inicia sesión nuevamente...', 'warning', 3500);
+                                setTimeout(() => { window.location.href = '/auth/login'; }, 1200);
+                                return;
+                            }
+                            if (pingResp.ok) {
+                                const pingData = await pingResp.json();
+                                if (pingData.csrf_token) {
+                                    csrf_token = pingData.csrf_token;
+                                    window.csrf_token = pingData.csrf_token;
+                                    response = await enviarCobro(csrf_token);
+                                }
+                            }
+                        }
+                    }
+                }
+
+                // Detectar sesión expirada o redirección a login (HTML)
+                if (response.status === 401 || (response.redirected && response.url.includes('/auth/login'))) {
+                    guardarRespaldoCarrito();
+                    showToast('⚠️ Tu sesión ha expirado. Tu carrito quedó guardado; inicia sesión nuevamente...', 'warning', 3500);
+                    setTimeout(() => { window.location.href = '/auth/login'; }, 1200);
+                    return;
+                }
+
+                const contentType = response.headers.get('content-type') || '';
+                if (!contentType.includes('application/json')) {
+                    showToast(`Error del servidor (HTTP ${response.status}). Recarga la página e intenta de nuevo.`, 'danger', 5000);
+                    this.disabled = false;
+                    this.innerHTML = originalHtml;
+                    return;
+                }
 
                 const data = await response.json();
 
@@ -1713,6 +1798,7 @@
                     
                     carrito = [];
                     pagosMixtos = [];
+                    try { localStorage.removeItem(CART_BACKUP_KEY); } catch (e) {}
                     resetPagosMixtos();
                     const cashInput = document.getElementById('cashReceived');
                     if (cashInput) cashInput.value = '';
@@ -1729,18 +1815,20 @@
                 }
             } catch (e) {
                 console.error('Error al procesar cobro:', e);
-                showToast('Error de conexión con el servidor.', 'danger');
+                showToast('No se pudo conectar con el servidor. Verifica tu conexión a internet e intenta de nuevo.', 'danger', 4500);
                 this.disabled = false;
                 this.innerHTML = originalHtml;
             }
         });
     }
 
-    // Inicializar estado de calculadora de cambio al cargar de forma segura
+    // Inicializar estado de calculadora de cambio y recuperar respaldo si existía
     document.addEventListener('DOMContentLoaded', () => {
         handleMetodoPagoChange();
+        restaurarRespaldoCarrito();
     });
     // Fallback directo por si el DOM ya estaba listo
     handleMetodoPagoChange();
+    restaurarRespaldoCarrito();
 </script>
 {% endblock %}

@@ -1,5 +1,6 @@
-from flask import Blueprint, render_template, request, flash, redirect, url_for
-from flask_login import login_user, logout_user, login_required
+from flask import Blueprint, render_template, request, flash, redirect, url_for, session, jsonify
+from flask_login import login_user, logout_user, login_required, current_user
+from flask_wtf.csrf import generate_csrf
 from models import User
 from werkzeug.security import check_password_hash
 
@@ -16,7 +17,8 @@ def login():
         
         # Validar contraseña cifrada
         if user and check_password_hash(user.password_hash, password):
-            login_user(user) # Iniciar sesión del lado del servidor persistente
+            session.permanent = True
+            login_user(user, remember=True) # Sesión persistente en navegador y PWA
             flash('¡Sesión iniciada con éxito!', 'success')
             
             # Redirección inteligente basada en ROL o hacia la raíz para delegar el control
@@ -34,3 +36,11 @@ def logout():
     logout_user() # Rompe la sesión
     flash('¡Has cerrado tu sesión de manera segura!', 'success')
     return redirect(url_for('auth_bp.login'))
+
+@auth_bp.route('/ping', methods=['GET'])
+def ping():
+    """Keep-alive de sesión y renovación de token CSRF para tablets/PWA."""
+    if not current_user.is_authenticated:
+        return jsonify({'authenticated': False}), 401
+    session.permanent = True
+    return jsonify({'authenticated': True, 'csrf_token': generate_csrf()})

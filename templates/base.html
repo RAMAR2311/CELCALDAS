@@ -1521,6 +1521,33 @@
         }
     </script>
 
+    {% if current_user.is_authenticated %}
+    <script>
+        // Keep-Alive de sesión para evitar expiración en tablets o PWA abiertas mucho tiempo
+        const refrescarSesionGlobal = () => {
+            fetch('/auth/ping', { method: 'GET', credentials: 'same-origin' })
+                .then(r => r.ok ? r.json() : null)
+                .then(d => {
+                    if (d && d.csrf_token) {
+                        document.querySelectorAll('input[name="csrf_token"]').forEach(el => {
+                            el.value = d.csrf_token;
+                        });
+                        if (typeof window.csrf_token !== 'undefined') {
+                            window.csrf_token = d.csrf_token;
+                        }
+                    }
+                })
+                .catch(() => {});
+        };
+        setInterval(refrescarSesionGlobal, 10 * 60 * 1000);
+        document.addEventListener('visibilitychange', () => {
+            if (document.visibilityState === 'visible') refrescarSesionGlobal();
+        });
+        window.addEventListener('focus', refrescarSesionGlobal);
+        window.addEventListener('online', refrescarSesionGlobal);
+    </script>
+    {% endif %}
+
     {% if current_user.is_authenticated and current_user.rol == 'admin' and not acuerdo_sic_firmado and request.endpoint != 'legal_bp.acuerdo_datos' %}
     <script>
         // LÓGICA DEL GATEKEEPER LEGAL Y CANVAS DE FIRMA DIGITAL

@@ -1,14 +1,15 @@
 import os
+from datetime import timedelta
 from dotenv import load_dotenv
 
 # Cargar variables de entorno desde .env
 load_dotenv()
 
-from flask import Flask, redirect, url_for
+from flask import Flask, redirect, url_for, request, jsonify
 from flask_sqlalchemy import SQLAlchemy
 from flask_migrate import Migrate
 from flask_login import LoginManager, current_user
-from flask_wtf.csrf import CSRFProtect
+from flask_wtf.csrf import CSRFProtect, CSRFError
 
 # Importar la instancia de db desde models
 from models import db, User
@@ -18,6 +19,16 @@ def create_app():
     
     # Configuración mediante variables de entorno
     app.config['SECRET_KEY'] = os.environ.get('SECRET_KEY', 'dev-key-super-secreta')
+    app.config['PERMANENT_SESSION_LIFETIME'] = timedelta(days=365)
+    app.config['SESSION_PROTECTION'] = 'basic'
+    app.config['REMEMBER_COOKIE_DURATION'] = timedelta(days=365)
+    app.config['REMEMBER_COOKIE_REFRESH_EACH_REQUEST'] = True
+    app.config['SESSION_COOKIE_SAMESITE'] = 'Lax'
+    app.config['WTF_CSRF_TIME_LIMIT'] = None  # Evita expiración de CSRF en PWA/tablets abiertas por horas
+    app.config['SQLALCHEMY_ENGINE_OPTIONS'] = {
+        'pool_pre_ping': True,
+        'pool_recycle': 300
+    }
     app.config['VALOR_MENSUALIDAD_SERVIDOR'] = os.environ.get('VALOR_MENSUALIDAD_SERVIDOR', '80.000')
     app.config['PIN_CONFIRMACION_SERVIDOR'] = os.environ.get('PIN_CONFIRMACION_SERVIDOR', '9876')
     
@@ -56,7 +67,22 @@ def create_app():
     
     login_manager = LoginManager()
     login_manager.login_view = 'auth_bp.login'
+    login_manager.session_protection = 'basic'
     login_manager.init_app(app)
+
+    @login_manager.unauthorized_handler
+    def handle_unauthorized():
+        if request.is_json or request.headers.get('X-Requested-With') == 'XMLHttpRequest' or 'application/json' in request.headers.get('Accept', ''):
+            return jsonify({'error': 'Tu sesión expiró. Por favor inicia sesión nuevamente.', 'session_expired': True}), 401
+        return redirect(url_for('auth_bp.login', next=request.path))
+
+    @app.errorhandler(CSRFError)
+    def handle_csrf_error(e):
+        if request.is_json or request.headers.get('X-Requested-With') == 'XMLHttpRequest' or 'application/json' in request.headers.get('Accept', ''):
+            if not current_user.is_authenticated:
+                return jsonify({'error': 'Tu sesión expiró. Por favor inicia sesión nuevamente.', 'session_expired': True}), 401
+            return jsonify({'error': 'Token de seguridad expirado. Reintentando automáticamente...', 'csrf_error': True}), 400
+        return f"Error de seguridad CSRF: {e.description}. Recarga la página e intenta nuevamente.", 400
 
     @login_manager.user_loader
     def load_user(user_id):

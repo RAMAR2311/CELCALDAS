@@ -38,7 +38,7 @@ def procesar_venta():
     Se espera que los datos vengan en el cuerpo de la petición (JSON)
     Ej: {'items': [{ 'product_id': 1, 'cantidad': 2, 'precio_final': 15.50}, ...], 'metodo_pago': 'transferencia'}
     """
-    data = request.get_json()
+    data = request.get_json(silent=True) or {}
     items = data.get('items', [])
     pagos_data = data.get('pagos', [])  # Nuevo: array de pagos mixtos
     metodo_pago_legacy = data.get('metodo_pago', 'efectivo')  # Retrocompatibilidad
@@ -143,7 +143,10 @@ def procesar_venta():
                     stock_anterior = variante.cantidad_stock
                     variante.cantidad_stock -= cantidad_vendida
                     producto.cantidad_stock -= cantidad_vendida # Sincronizar producto base
-                    precio_limite_autorizado = variante.precio_costo if current_user.rol == 'admin' else variante.precio_minimo
+                    if current_user.rol == 'admin':
+                        precio_limite_autorizado = variante.precio_costo if variante.precio_costo is not None else (producto.precio_costo if producto.precio_costo is not None else Decimal('0.00'))
+                    else:
+                        precio_limite_autorizado = variante.precio_minimo if variante.precio_minimo is not None else (producto.precio_minimo if producto.precio_minimo is not None else Decimal('0.00'))
                     
                     from models import StockAdjustment
                     ajuste = StockAdjustment(
@@ -160,7 +163,10 @@ def procesar_venta():
                     
                     stock_anterior = producto.cantidad_stock
                     producto.cantidad_stock -= cantidad_vendida
-                    precio_limite_autorizado = producto.precio_costo if current_user.rol == 'admin' else producto.precio_minimo
+                    if current_user.rol == 'admin':
+                        precio_limite_autorizado = producto.precio_costo if producto.precio_costo is not None else Decimal('0.00')
+                    else:
+                        precio_limite_autorizado = producto.precio_minimo if producto.precio_minimo is not None else Decimal('0.00')
                     
                     from models import StockAdjustment
                     ajuste = StockAdjustment(
@@ -265,7 +271,9 @@ def procesar_venta():
         
     except Exception as e:
         db.session.rollback()
-        return jsonify({'error': 'Ocurrió un error interno al procesar la venta.'}), 500
+        from flask import current_app
+        current_app.logger.exception("Error interno en procesar_venta")
+        return jsonify({'error': f'Ocurrió un error interno al procesar la venta: {str(e)}'}), 500
 
 @sales_bp.route('/api/search_products')
 @login_required
